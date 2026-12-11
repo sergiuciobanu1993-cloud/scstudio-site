@@ -238,8 +238,17 @@ html.m-enter-done .hero-text__visual  { transition-delay: 100ms; }
 @media (max-width: 1023px) { .video-grid { grid-template-columns:1fr 1fr; } }
 @media (max-width: 639px)  { .video-grid { grid-template-columns:1fr; } }
 
-.video-card { display:flex; flex-direction:column; border-radius:var(--r-lg); overflow:hidden; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); text-decoration:none; color:inherit; transition:transform var(--m-in) var(--ease),box-shadow var(--m-in) var(--ease); }
-@media (hover: hover) and (pointer: fine) { .video-card:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(0,0,0,.1); } .video-card:hover .video-thumb-inner { transform:scale(1.03); } }
+.video-card { display:flex; flex-direction:column; border-radius:var(--r-lg); overflow:hidden; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); text-decoration:none; color:inherit; transition:box-shadow var(--m-in) var(--ease); transform-style:preserve-3d; will-change:transform; position:relative; }
+@media (hover: hover) and (pointer: fine) { .video-card:hover { box-shadow:0 16px 48px rgba(0,0,0,.18); } .video-card:hover .video-thumb-inner { transform:scale(1.03); } }
+
+/* 3D shine overlay */
+.vc-shine {
+  position:absolute; inset:0; border-radius:inherit;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22) 0%, transparent 55%);
+  opacity:0; pointer-events:none; z-index:3;
+  transition:opacity 300ms var(--ease);
+}
+.video-card:hover .vc-shine { opacity:1; }
 .video-thumb { overflow:hidden; aspect-ratio:3/4; max-height:260px; position:relative; }
 .video-thumb-inner { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px; transition:transform var(--m-image) var(--ease); }
 .vc-dex  { background:linear-gradient(165deg,#1a0a2e 0%,#2d1b4e 60%,#1a0a2e 100%); }
@@ -443,6 +452,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
         </div>
         <div class="video-grid">
           <a class="video-card" href="https://www.tiktok.com/@toontalesanimatedstories" target="_blank" rel="noopener noreferrer" aria-label="Dex and Luna episode, 269 views on TikTok">
+            <div class="vc-shine" aria-hidden="true"></div>
             <div class="video-thumb">
               <div class="video-thumb-inner vc-dex">
                 <div class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -456,6 +466,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
             </div>
           </a>
           <a class="video-card" href="https://www.tiktok.com/@toontalesanimatedstories" target="_blank" rel="noopener noreferrer" aria-label="Funny Paws Christmas special, 366 views on TikTok">
+            <div class="vc-shine" aria-hidden="true"></div>
             <div class="video-thumb">
               <div class="video-thumb-inner vc-paws">
                 <div class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -469,6 +480,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
             </div>
           </a>
           <a class="video-card" href="https://www.tiktok.com/@toontalesanimatedstories" target="_blank" rel="noopener noreferrer" aria-label="Ice Ice Baby episode, 233 views on TikTok">
+            <div class="vc-shine" aria-hidden="true"></div>
             <div class="video-thumb">
               <div class="video-thumb-inner vc-ice">
                 <div class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -781,6 +793,32 @@ window.addEventListener('load', function(){
   }
   tick();
 });
+</script>
+<script>
+/* 3D tilt on video cards */
+(function(){
+  if(window.matchMedia('(hover:none)').matches) return;
+  document.querySelectorAll('.video-card').forEach(function(card){
+    var shine = card.querySelector('.vc-shine');
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      var rX = (y - 0.5) * -14;
+      var rY = (x - 0.5) * 18;
+      card.style.transform = 'perspective(700px) rotateX('+rX+'deg) rotateY('+rY+'deg) scale(1.02)';
+      if(shine){ shine.style.setProperty('--mx', (x*100)+'%'); shine.style.setProperty('--my', (y*100)+'%'); }
+    }, {passive:true});
+    card.addEventListener('mouseleave', function(){
+      card.style.transform = '';
+      card.style.transition = 'transform 500ms cubic-bezier(.22,1,.36,1), box-shadow var(--m-in) var(--ease)';
+      setTimeout(function(){ card.style.transition = ''; }, 500);
+    });
+    card.addEventListener('mouseenter', function(){
+      card.style.transition = 'none';
+    });
+  });
+})();
 </script>
 </body>
 </html>
