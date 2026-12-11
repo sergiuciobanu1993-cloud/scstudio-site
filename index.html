@@ -72,17 +72,13 @@ a { color: inherit; }
 img { display: block; }
 
 main > section, footer.closing {
-  height: calc(var(--h,1) * 100svh);
   padding-top: var(--padt);
   padding-bottom: calc(var(--padb) + var(--bar));
   position: relative;
 }
-@media (max-width: 639px) {
-  main > section, footer.closing { height: auto; min-height: calc(var(--hm,var(--h,1)) * 100lvh); }
-}
 
 .wrap { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
-.ground-surface { background: var(--p-surface); }
+.ground-surface { background: color-mix(in srgb, var(--p-surface) 78%, transparent); }
 
 .skip-link { position:absolute;top:-100%;left:var(--gut);background:var(--p-bg);color:var(--p-ink);padding:8px 16px;font-size:14px;border-radius:4px;text-decoration:none;z-index:200; }
 .skip-link:focus { top:8px; }
@@ -118,6 +114,8 @@ header.nav.nav--scrolled > .wrap {
   header.nav.nav--scrolled > .wrap { height: 46px; padding: 0 18px; }
 }
 .nav__logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; color: var(--p-ink); text-decoration: none; letter-spacing: -.01em; }
+.nav__logo .logo-3d { width: 36px; height: 36px; display: block; flex-shrink: 0; }
+.nav__logo.is-3d .nav__mark { display: none; }
 .nav__mark { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--p-ink); display: flex; align-items: center; justify-content: center; font-size: 12px; font-family: var(--font-text); font-weight: 500; flex-shrink: 0; }
 .nav__links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav__links a:not(.btn) { font-size: 14px; font-weight: 500; color: var(--p-muted); text-decoration: none; transition: color var(--m-in) var(--ease); }
@@ -143,25 +141,29 @@ header.nav.nav--scrolled > .wrap {
 .sec-head h2 { font-size: clamp(28px,3.5vw,48px); }
 .sec-head p  { font-size: clamp(16px,1.2vw,20px); line-height: 1.65; color: var(--p-ink); max-width: 48ch; }
 
-/* SC 3D CANVAS */
-.sc-3d-wrap {
-  width: 100%; height: 100%; min-height: 420px;
-  background: radial-gradient(ellipse at 50% 40%, #1a0a2e 0%, #0d0c0b 70%);
-  border-radius: var(--r-lg);
-  overflow: hidden; position: relative;
-  box-shadow: 0 0 80px rgba(200,72,26,.12), 0 8px 32px rgba(0,0,0,.2);
+/* SC 3D BACKGROUND */
+#sc-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: .75;
 }
-#sc-canvas { display: block; width: 100% !important; height: 100% !important; }
-.sc-3d-label {
-  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
-  font-family: var(--font-text); font-size: 11px; font-weight: 500;
-  color: rgba(255,255,255,.35); letter-spacing: .18em; text-transform: uppercase;
-  white-space: nowrap; pointer-events: none;
-}
+@media (max-width: 639px) { #sc-canvas { opacity: .3; } }
+
+/* SIDE PROGRESS */
+.side-nav { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 90; display: flex; flex-direction: column; gap: 12px; }
+.side-nav a { position: relative; width: 22px; height: 22px; display: block; border-radius: 50%; }
+.side-nav a::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: color-mix(in srgb, var(--p-ink) 26%, transparent); transition: transform var(--m-in) var(--ease), background var(--m-in) var(--ease); }
+.side-nav a:hover::before { background: var(--p-ink); transform: scale(1.3); }
+.side-nav a[aria-current="true"]::before { background: var(--p-accent); transform: scale(1.15); }
+.side-nav svg { position: absolute; inset: 0; width: 22px; height: 22px; transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity var(--m-in) var(--ease); }
+.side-nav a[aria-current="true"] svg { opacity: 1; }
+.side-nav circle { fill: none; stroke-width: 1.5; }
+.side-nav .track { stroke: color-mix(in srgb, var(--p-ink) 12%, transparent); }
+.side-nav .bar { stroke: var(--p-accent); stroke-linecap: round; stroke-dasharray: 62.83; stroke-dashoffset: 62.83; }
+@media (max-width: 1023px) { .side-nav { display: none; } }
 
 /* HERO */
-.hero { height: 100svh; padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: var(--hpadb); display: flex; align-items: center; }
-@media (max-width: 639px) { .hero { height: 100lvh; align-items: flex-start; } }
+.hero { min-height: min(100svh, 820px); padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: var(--hpadb); display: flex; align-items: center; }
+@media (max-width: 639px) { .hero { min-height: 0; align-items: flex-start; } }
 
 .hero-text { display: grid; grid-template-columns: repeat(12,1fr); gap: 24px; align-items: center; width: 100%; }
 .hero-text__copy { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 24px; }
@@ -173,8 +175,9 @@ header.nav.nav--scrolled > .wrap {
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.8)} }
 @media (prefers-reduced-motion: reduce) { .hero-badge::before { animation: none; } }
 
-.hero h1 { font-size: clamp(40px,5vw,72px); line-height: 1.07; max-width: 10em; }
-.hero__lead { font-size: clamp(16px,1.2vw,20px); line-height: 1.65; color: var(--p-ink); max-width: 38ch; }
+.hero h1 { font-size: clamp(44px,6.4vw,96px); line-height: 1.02; max-width: 9em; }
+.hero h1 .hl { background: linear-gradient(var(--p-accent), var(--p-accent)) left bottom / 100% .08em no-repeat; }
+.hero__lead { font-size: clamp(17px,1.35vw,22px); line-height: 1.6; color: var(--p-ink); max-width: 36ch; }
 .hero__facts { font-size: 13px; font-weight: 500; color: var(--p-muted); display: flex; gap: 20px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent); }
 .hero__facts span { display: flex; align-items: center; gap: 5px; }
 
@@ -273,6 +276,45 @@ html.m-enter-done .hero-text__visual  { transition-delay: 100ms; }
 .tech-tags { display:flex; flex-wrap:wrap; gap:8px; }
 .tech-tag { font-size:12px; font-weight:500; color:var(--p-muted); background:color-mix(in srgb,var(--p-ink) 7%,transparent); border-radius:4px; padding:4px 10px; letter-spacing:.03em; }
 
+/* APP DASHBOARD MOCK */
+.app-head { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:end; margin-bottom:32px; }
+.app-head h2 { font-size:clamp(28px,3.5vw,48px); }
+.app-head p { font-size:16px; line-height:1.65; color:var(--p-ink); max-width:46ch; justify-self:end; }
+@media (max-width: 767px) { .app-head { grid-template-columns:1fr; gap:14px; } .app-head p { justify-self:start; } }
+.app-frame { height:auto; min-height:0; }
+.app { display:grid; grid-template-columns:210px 1fr; background:var(--p-bg); min-height:520px; }
+.app-side { background:var(--p-inv-bg); color:var(--p-inv-ink); padding:22px 16px; display:flex; flex-direction:column; gap:28px; }
+.app-brand { display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; padding:0 8px; }
+.app-brand i { width:22px; height:22px; border-radius:50%; background:var(--p-inv-accent); display:block; }
+.app-nav { display:flex; flex-direction:column; gap:4px; }
+.app-nav span { font-size:14px; color:var(--p-inv-muted); padding:9px 10px; border-radius:8px; transition:background var(--m-in) var(--ease), color var(--m-in) var(--ease); }
+.app-nav span:hover { color:var(--p-inv-ink); background:rgba(255,255,255,.05); }
+.app-nav span.is-on { background:rgba(255,255,255,.09); color:var(--p-inv-ink); }
+.app-main { padding:22px 24px 24px; display:flex; flex-direction:column; gap:20px; min-width:0; }
+.app-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.app-stat { background:#fff; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
+.app-stat span { font-size:12px; color:var(--p-muted); }
+.app-stat strong { font-family:var(--font-display); font-weight:400; font-size:34px; line-height:1; }
+.app-stat em { font-style:normal; font-size:12px; color:var(--p-accent); font-weight:500; }
+.app-bars { display:flex; align-items:flex-end; gap:5px; height:26px; margin-top:2px; }
+.app-bars i { flex:1; background:color-mix(in srgb,var(--p-ink) 16%,transparent); border-radius:3px 3px 0 0; display:block; }
+.app-bars i:last-child { background:var(--p-accent); }
+.kanban { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; overflow-x:auto; }
+.kcol { display:flex; flex-direction:column; gap:10px; min-width:150px; }
+.kcol-h { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:500; color:var(--p-muted); padding:0 2px 6px; border-bottom:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); }
+.kcol-h b { font-weight:500; background:color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:999px; padding:1px 8px; font-size:12px; }
+.kcard { background:#fff; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; transition:transform var(--m-in) var(--ease), box-shadow var(--m-in) var(--ease); }
+.kcard strong { font-size:14px; font-weight:500; }
+.kcard p { font-size:12.5px; line-height:1.5; color:var(--p-muted); }
+.kmeta { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:11.5px; color:var(--p-muted); }
+.kmeta i { font-style:normal; width:22px; height:22px; border-radius:50%; background:color-mix(in srgb,var(--p-ink) 9%,transparent); display:grid; place-items:center; font-size:10px; font-weight:500; color:var(--p-ink); }
+.kcard.is-dark { background:var(--p-inv-bg); border-color:var(--p-inv-bg); color:var(--p-inv-ink); }
+.kcard.is-dark p, .kcard.is-dark .kmeta { color:var(--p-inv-muted); }
+.kcard.is-dark .kmeta i { background:var(--p-inv-accent); color:#fff; }
+@media (hover: hover) and (pointer: fine) { .kcard:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.08); } }
+@media (max-width: 1023px) { .kanban { grid-template-columns:repeat(4,150px); } }
+@media (max-width: 767px) { .app { grid-template-columns:1fr; } .app-side { display:none; } .app-stats { grid-template-columns:1fr; } .app-main { padding:16px; } }
+
 /* PROCESS */
 .proc-layout { height:100%; display:flex; flex-direction:column; justify-content:center; }
 .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px; }
@@ -336,11 +378,13 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
            rhythm surface-pairs, buttons solid, mark ring
      palette: warm-orange accent (#c8481a), warm white bg (#f8f7f5) -->
 <body>
+<canvas id="sc-canvas" aria-hidden="true"></canvas>
 
 <header class="nav" role="banner">
   <div class="wrap">
     <a class="skip-link" href="#top">Skip to main content</a>
     <a class="nav__logo" href="#top" aria-label="SCStudio home">
+      <canvas class="logo-3d" aria-hidden="true"></canvas>
       <span class="nav__mark" aria-hidden="true">SC</span>
       SCStudio
     </a>
@@ -357,15 +401,26 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
   </div>
 </header>
 
+<nav class="side-nav" aria-label="Page sections">
+  <a href="#hero" aria-label="Hero"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#services" aria-label="Services"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#work-app" aria-label="Dashboards"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#work-video" aria-label="Video work"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#work-web" aria-label="Web work"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#process" aria-label="Process"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#pricing" aria-label="Pricing"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+</nav>
+
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero" data-enter aria-labelledby="hero-h1">
+  <section class="hero" id="hero" data-enter aria-labelledby="hero-h1">
     <div class="wrap">
       <div class="hero-text">
         <div class="hero-text__copy">
           <span class="hero-badge">Taking on new projects</span>
-          <h1 id="hero-h1">Animated clips<br>and websites<br>for creators</h1>
+          <h1 id="hero-h1">Animated clips<br>and websites<br>for <span class="hl">creators</span></h1>
           <p class="hero__lead">SCStudio makes 3D animated episodes and hand-coded websites for content creators and small businesses across the UK.</p>
           <div class="btn-row">
             <a href="mailto:sergiuciobanu1993@gmail.com" class="btn btn--primary">Get a quote</a>
@@ -375,12 +430,6 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
             <span>17 episodes made</span>
             <span>1 deployed portal</span>
             <span>From £30 a clip</span>
-          </div>
-        </div>
-        <div class="hero-text__visual" aria-hidden="true">
-          <div class="sc-3d-wrap">
-            <canvas id="sc-canvas"></canvas>
-            <span class="sc-3d-label">SCStudio · 3D</span>
           </div>
         </div>
       </div>
@@ -537,6 +586,65 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
     </div>
   </section>
 
+  <!-- WORK APP -->
+  <section id="work-app" style="--h:1">
+    <div class="wrap">
+      <div class="app-head">
+        <h2>Client dashboards</h2>
+        <p>Enquiries, quotes and delivery in one place. A login, a database and a live deploy, built to order. Demo data shown.</p>
+      </div>
+      <div class="browser-frame app-frame">
+        <div class="browser-bar">
+          <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
+          <div class="browser-url">app.brightline.example</div>
+        </div>
+        <div class="app">
+          <aside class="app-side" aria-hidden="true">
+            <div class="app-brand"><i></i>Brightline</div>
+            <nav class="app-nav">
+              <span class="is-on">Pipeline</span>
+              <span>Clients</span>
+              <span>Quotes</span>
+              <span>Delivery</span>
+              <span>Settings</span>
+            </nav>
+          </aside>
+          <div class="app-main" aria-hidden="true">
+            <div class="app-stats">
+              <div class="app-stat"><span>New enquiries</span><strong>24</strong><em>+8 this week</em></div>
+              <div class="app-stat"><span>Open quotes</span><strong>11</strong><em>£14,300 in value</em></div>
+              <div class="app-stat"><span>Win rate</span><strong>68%</strong><div class="app-bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:68%"></i></div></div>
+            </div>
+            <div class="kanban">
+              <div class="kcol">
+                <div class="kcol-h"><span>Enquiry</span><b>3</b></div>
+                <div class="kcard"><strong>Corner Bakery</strong><p>Online orders page</p><div class="kmeta"><span>18 Apr</span><i>AB</i></div></div>
+                <div class="kcard"><strong>Glow Studio</strong><p>Booking form and timetable</p><div class="kmeta"><span>21 Apr</span><i>MK</i></div></div>
+                <div class="kcard"><strong>Harbour Tours</strong><p>Landing page with payments</p><div class="kmeta"><span>25 Apr</span><i>JS</i></div></div>
+              </div>
+              <div class="kcol">
+                <div class="kcol-h"><span>Quote sent</span><b>3</b></div>
+                <div class="kcard is-dark"><strong>Lumen Records</strong><p>Artist site and merch store</p><div class="kmeta"><span>14 Apr</span><i>TR</i></div></div>
+                <div class="kcard"><strong>Pixel Gym</strong><p>Class booking portal</p><div class="kmeta"><span>11 Apr</span><i>LS</i></div></div>
+                <div class="kcard"><strong>Riverside Dental</strong><p>Patient portal and forms</p><div class="kmeta"><span>09 Apr</span><i>DP</i></div></div>
+              </div>
+              <div class="kcol">
+                <div class="kcol-h"><span>In production</span><b>2</b></div>
+                <div class="kcard"><strong>Tidewater Cafe</strong><p>Menu and ordering</p><div class="kmeta"><span>02 May</span><i>AB</i></div></div>
+                <div class="kcard"><strong>Oakline Estates</strong><p>Listings admin panel</p><div class="kmeta"><span>06 May</span><i>MK</i></div></div>
+              </div>
+              <div class="kcol">
+                <div class="kcol-h"><span>Delivered</span><b>2</b></div>
+                <div class="kcard"><strong>Nova Yoga</strong><p>Booking site, live on Railway</p><div class="kmeta"><span>Done</span><i>JS</i></div></div>
+                <div class="kcard"><strong>Fenwick Press</strong><p>Catalogue with search</p><div class="kmeta"><span>Done</span><i>TR</i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section id="process" style="--h:1" class="ground-surface">
     <div class="wrap">
@@ -662,7 +770,8 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
       <div class="footer-cols">
         <div class="footer-brand">
           <a class="nav__logo" href="#top" aria-label="SCStudio home">
-            <span class="nav__mark" aria-hidden="true">SC</span>
+            <canvas class="logo-3d" aria-hidden="true"></canvas>
+      <span class="nav__mark" aria-hidden="true">SC</span>
             SCStudio
           </a>
           <p>Animated clips and websites for creators and small businesses. Based in England.</p>
@@ -680,6 +789,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
           <ul>
             <li><a href="#work-video">Animated episodes</a></li>
             <li><a href="#work-web">Web projects</a></li>
+            <li><a href="#work-app">Dashboards</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -713,97 +823,62 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
   }, {passive:true});
 })();
 </script>
+<script>
+/* Side progress: active section and ring fill */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var bars = links.map(function(a){ return a.querySelector('.bar'); });
+  var C = 62.83;
+  function update(){
+    var mid = window.innerHeight * 0.5, active = 0;
+    targets.forEach(function(el, i){
+      if(!el) return;
+      var r = el.getBoundingClientRect();
+      if(r.top <= mid && r.bottom > mid) active = i;
+      var p = r.height ? (mid - r.top) / r.height : 0;
+      p = Math.max(0, Math.min(1, p));
+      bars[i].style.strokeDashoffset = C * (1 - p);
+    });
+    links.forEach(function(a, i){ a.setAttribute('aria-current', i === active ? 'true' : 'false'); });
+  }
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 <script src="assets/three.min.js"></script>
 <script>
-/* SC 3D Sphere */
+/* SC 3D background sphere */
 window.addEventListener('load', function(){
   if(typeof THREE === 'undefined') return;
   var canvas = document.getElementById('sc-canvas');
   if(!canvas) return;
-  var wrap = canvas.parentElement;
 
-  var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: false});
+  var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x0d0c0b, 1);
+  renderer.setClearColor(0x000000, 0);
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.z = 4.6;
+  camera.position.z = 5.4;
 
-  /* Glass sphere with refraction look */
-  var geoS = new THREE.IcosahedronGeometry(1.15, 4);
-  var matGlass = new THREE.MeshPhongMaterial({
-    color: 0x1a0a30, specular: 0xc8481a, shininess: 120,
-    transparent: true, opacity: 0.45, side: THREE.DoubleSide
-  });
-  var sphereGlass = new THREE.Mesh(geoS, matGlass);
+  var rig = new THREE.Group();
+  scene.add(rig);
 
-  /* Inner glow sphere */
-  var geoGlow = new THREE.IcosahedronGeometry(0.95, 3);
-  var matGlow = new THREE.MeshBasicMaterial({color: 0xe05828, transparent: true, opacity: 0.12});
-  var sphereGlow = new THREE.Mesh(geoGlow, matGlow);
+  var geoS = new THREE.IcosahedronGeometry(1.1, 3);
+  var sphereS = new THREE.Mesh(geoS, new THREE.MeshPhongMaterial({color: 0xf3efe9, transparent: true, opacity: 0.55, shininess: 40}));
+  var sphereW = new THREE.Mesh(geoS, new THREE.MeshBasicMaterial({color: 0xc8481a, wireframe: true, transparent: true, opacity: 0.4}));
+  rig.add(sphereS, sphereW);
 
-  /* Wireframe overlay */
-  var matW = new THREE.MeshBasicMaterial({color: 0xe8622e, wireframe: true, transparent: true, opacity: 0.35});
-  var sphereW = new THREE.Mesh(new THREE.IcosahedronGeometry(1.16, 2), matW);
-
-  /* SC letters inside sphere — using box geometry */
-  var scGroup = new THREE.Group();
-  var letterMat = new THREE.MeshPhongMaterial({color: 0xff6633, emissive: 0xcc4400, emissiveIntensity: 0.6, transparent: true, opacity: 0.95});
-  /* S letter — 5 boxes */
-  var bS = [
-    {x:-0.25, y:0.28, w:0.42, h:0.09, d:0.09},
-    {x:-0.42, y:0.17, w:0.09, h:0.18, d:0.09},
-    {x:-0.25, y:0.04, w:0.42, h:0.09, d:0.09},
-    {x:-0.08, y:-0.09, w:0.09, h:0.18, d:0.09},
-    {x:-0.25, y:-0.2, w:0.42, h:0.09, d:0.09}
-  ];
-  bS.forEach(function(b){
-    var g = new THREE.BoxGeometry(b.w, b.h, b.d);
-    var m = new THREE.Mesh(g, letterMat);
-    m.position.set(b.x, b.y, 0);
-    scGroup.add(m);
-  });
-  /* C letter — 3 boxes */
-  var bC = [
-    {x:0.28, y:0.28, w:0.42, h:0.09, d:0.09},
-    {x:0.11, y:0.04, w:0.09, h:0.56, d:0.09},
-    {x:0.28, y:-0.2, w:0.42, h:0.09, d:0.09}
-  ];
-  bC.forEach(function(b){
-    var g = new THREE.BoxGeometry(b.w, b.h, b.d);
-    var m = new THREE.Mesh(g, letterMat);
-    m.position.set(b.x, b.y, 0);
-    scGroup.add(m);
-  });
-  scGroup.scale.set(1.4, 1.4, 1.4);
-
-  scene.add(sphereGlass, sphereGlow, sphereW, scGroup);
-
-  /* Orbital rings with glow */
-  function ring(opacity, rx, ry, rz, radius){
-    var g = new THREE.TorusGeometry(radius||1.78, 0.014, 3, 120);
-    var m = new THREE.MeshBasicMaterial({color: 0xe05828, transparent: true, opacity: opacity});
-    var r = new THREE.Mesh(g, m);
-    r.rotation.set(rx||0, ry||0, rz||0);
-    scene.add(r); return r;
+  function ring(opacity){
+    var r = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.011, 2, 120), new THREE.MeshBasicMaterial({color: 0xc8481a, transparent: true, opacity: opacity}));
+    rig.add(r); return r;
   }
-  var r1 = ring(0.6, 0, 0, 0, 1.75);
-  var r2 = ring(0.45, 1.2, 0.5, 0, 1.9);
-  var r3 = ring(0.25, 0.6, 1.1, 0.8, 2.05);
+  var r1 = ring(0.5), r2 = ring(0.35), r3 = ring(0.2);
+  r2.rotation.set(1.2, 0.5, 0);
+  r3.rotation.set(0.6, 1.1, 0.8);
 
-  /* Crystal shards floating */
-  for(var cs=0; cs<8; cs++){
-    var shardGeo = new THREE.OctahedronGeometry(0.06+Math.random()*0.06, 0);
-    var shardMat = new THREE.MeshPhongMaterial({color: 0xe8622e, emissive: 0xcc4400, emissiveIntensity: 0.3, transparent: true, opacity: 0.7});
-    var shard = new THREE.Mesh(shardGeo, shardMat);
-    var ang = cs/8*Math.PI*2;
-    shard.position.set(Math.cos(ang)*1.5, Math.sin(ang*2)*0.6, Math.sin(ang)*1.5);
-    shard.userData = {ang: ang, speed: 0.3+Math.random()*0.4, dist: 1.3+Math.random()*0.5};
-    scene.add(shard);
-  }
-
-  /* Particles */
   var pts = [];
   for(var i=0; i<300; i++){
     var rad = 2.2 + Math.random()*1.6;
@@ -813,55 +888,41 @@ window.addEventListener('load', function(){
   }
   var ptG = new THREE.BufferGeometry();
   ptG.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-  scene.add(new THREE.Points(ptG, new THREE.PointsMaterial({color: 0xe8622e, size: 0.025, transparent: true, opacity: 0.55})));
+  rig.add(new THREE.Points(ptG, new THREE.PointsMaterial({color: 0xc8481a, size: 0.02, transparent: true, opacity: 0.5})));
 
-  /* Lights — richer */
-  scene.add(new THREE.AmbientLight(0x332211, 0.5));
-  var pl1 = new THREE.PointLight(0xc8481a, 3.0, 14); pl1.position.set(2.5,2,3); scene.add(pl1);
-  var pl2 = new THREE.PointLight(0xe8622e, 1.8, 14); pl2.position.set(-2,-1.5,-2); scene.add(pl2);
-  var pl3 = new THREE.PointLight(0xff4400, 1.2, 10); pl3.position.set(0,3,0); scene.add(pl3);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  var pl1 = new THREE.PointLight(0xc8481a, 1.6, 12); pl1.position.set(2,2,2); scene.add(pl1);
+  var pl2 = new THREE.PointLight(0xffffff, 0.8, 12); pl2.position.set(-2,-1,2); scene.add(pl2);
 
-  /* Resize */
   function resize(){
-    var w = wrap.clientWidth, h = wrap.clientHeight;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
     if(!w||!h) return;
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
     camera.aspect = w/h;
     camera.updateProjectionMatrix();
+    var mobile = w < 640;
+    rig.position.set(mobile ? 0 : 1.2, mobile ? 0.9 : 0, 0);
+    rig.scale.setScalar(mobile ? 0.5 : 1);
   }
   resize();
-  new ResizeObserver(resize).observe(wrap);
+  window.addEventListener('resize', resize);
 
-  /* Animate */
   var t = 0;
-  var shards = scene.children.filter(function(c){return c.userData && c.userData.ang !== undefined;});
-  function tick(){
-    t += 0.005;
-    sphereGlass.rotation.y = t*0.3;
-    sphereGlass.rotation.x = Math.sin(t*0.2)*0.1;
-    sphereGlow.rotation.y = -t*0.2;
-    sphereW.rotation.y = t*0.3;
-    sphereW.rotation.x = Math.sin(t*0.25)*0.15;
-    scGroup.rotation.y = t*0.3;
-    scGroup.rotation.x = Math.sin(t*0.2)*0.1;
-    r1.rotation.z = t*0.3;
-    r2.rotation.z = -t*0.22;
-    r3.rotation.y = t*0.15;
-    /* Animate shards */
-    shards.forEach(function(s){
-      var a = s.userData.ang + t*s.userData.speed;
-      s.position.x = Math.cos(a)*s.userData.dist;
-      s.position.z = Math.sin(a)*s.userData.dist;
-      s.position.y = Math.sin(a*2)*0.5;
-      s.rotation.x = t*2;
-      s.rotation.z = t*1.5;
-    });
-    /* Pulse inner glow */
-    sphereGlow.material.opacity = 0.1 + Math.sin(t*2)*0.06;
+  function frame(){
+    sphereS.rotation.y = t*0.38;
+    sphereW.rotation.y = t*0.38;
+    sphereW.rotation.x = Math.sin(t*0.28)*0.18;
+    r1.rotation.z = t*0.28;
+    r2.rotation.z = -t*0.19;
+    r3.rotation.y = t*0.13;
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
   }
-  tick();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ frame(); return; }
+  (function tick(){
+    t += 0.004;
+    frame();
+    requestAnimationFrame(tick);
+  })();
 });
 </script>
 <script>
@@ -940,6 +1001,40 @@ const nav = document.querySelector('.nav');
 window.addEventListener('scroll', () => {
   nav.style.borderBottomColor = window.scrollY > 50 ? 'var(--border)' : 'transparent';
 }, {passive:true});
+</script>
+<script>
+/* 3D logo mark */
+window.addEventListener('load', function(){
+  if(typeof THREE === 'undefined') return;
+  document.querySelectorAll('.nav__logo').forEach(function(logo){
+    var canvas = logo.querySelector('.logo-3d');
+    if(!canvas) return;
+    var r = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
+    r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    r.setSize(36, 36, false);
+    r.setClearColor(0x000000, 0);
+    var s = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+    cam.position.z = 4.9;
+    var g = new THREE.Group();
+    s.add(g);
+    var orb = new THREE.Mesh(new THREE.SphereGeometry(0.9, 48, 48), new THREE.MeshStandardMaterial({color: 0xc8481a, metalness: 0.35, roughness: 0.22}));
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.04, 12, 96), new THREE.MeshStandardMaterial({color: 0x0d0c0b, metalness: 0.6, roughness: 0.3}));
+    ring.rotation.x = Math.PI / 2.6;
+    g.add(orb, ring);
+    s.add(new THREE.AmbientLight(0xffffff, 0.7));
+    var key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 4); s.add(key);
+    var rim = new THREE.PointLight(0xe8622e, 1.2, 10); rim.position.set(-2, -1, 2); s.add(rim);
+    logo.classList.add('is-3d');
+    var t = 0;
+    (function tick(){
+      t += 0.012;
+      g.rotation.y = t;
+      r.render(s, cam);
+      requestAnimationFrame(tick);
+    })();
+  });
+});
 </script>
 </body>
 </html>
