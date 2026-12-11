@@ -176,6 +176,7 @@ header.nav.nav--scrolled > .wrap {
 @media (prefers-reduced-motion: reduce) { .hero-badge::before { animation: none; } }
 
 .hero h1 { font-size: clamp(44px,6.4vw,96px); line-height: 1.02; max-width: 9em; }
+.hero h1 .hl { background: linear-gradient(var(--p-accent), var(--p-accent)) left bottom / 100% .08em no-repeat; }
 .hero__lead { font-size: clamp(17px,1.35vw,22px); line-height: 1.6; color: var(--p-ink); max-width: 36ch; }
 .hero__facts { font-size: 13px; font-weight: 500; color: var(--p-muted); display: flex; gap: 20px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent); }
 .hero__facts span { display: flex; align-items: center; gap: 5px; }
@@ -286,9 +287,9 @@ html.m-enter-done .hero-text__visual  { transition-delay: 100ms; }
 .app-brand { display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; padding:0 8px; }
 .app-brand i { width:22px; height:22px; border-radius:50%; background:var(--p-inv-accent); display:block; }
 .app-nav { display:flex; flex-direction:column; gap:4px; }
-.app-nav a { font-size:14px; color:var(--p-inv-muted); padding:9px 10px; border-radius:8px; text-decoration:none; transition:background var(--m-in) var(--ease), color var(--m-in) var(--ease); }
-.app-nav a:hover { color:var(--p-inv-ink); background:rgba(255,255,255,.05); }
-.app-nav a.is-on { background:rgba(255,255,255,.09); color:var(--p-inv-ink); }
+.app-nav span { font-size:14px; color:var(--p-inv-muted); padding:9px 10px; border-radius:8px; transition:background var(--m-in) var(--ease), color var(--m-in) var(--ease); }
+.app-nav span:hover { color:var(--p-inv-ink); background:rgba(255,255,255,.05); }
+.app-nav span.is-on { background:rgba(255,255,255,.09); color:var(--p-inv-ink); }
 .app-main { padding:22px 24px 24px; display:flex; flex-direction:column; gap:20px; min-width:0; }
 .app-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 .app-stat { background:#fff; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
@@ -418,7 +419,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
       <div class="hero-text">
         <div class="hero-text__copy">
           <span class="hero-badge">Taking on new projects</span>
-          <h1 id="hero-h1">Animated clips<br>and websites<br>for creators</h1>
+          <h1 id="hero-h1">Animated clips<br>and websites<br>for <span class="hl">creators</span></h1>
           <p class="hero__lead">SCStudio makes 3D animated episodes and hand-coded websites for content creators and small businesses across the UK.</p>
           <div class="btn-row">
             <a href="mailto:sergiuciobanu1993@gmail.com" class="btn btn--primary">Get a quote</a>
@@ -600,11 +601,11 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
           <aside class="app-side" aria-hidden="true">
             <div class="app-brand"><i></i>Brightline</div>
             <nav class="app-nav">
-              <a class="is-on">Pipeline</a>
-              <a>Clients</a>
-              <a>Quotes</a>
-              <a>Delivery</a>
-              <a>Settings</a>
+              <span class="is-on">Pipeline</span>
+              <span>Clients</span>
+              <span>Quotes</span>
+              <span>Delivery</span>
+              <span>Settings</span>
             </nav>
           </aside>
           <div class="app-main" aria-hidden="true">
