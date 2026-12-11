@@ -873,8 +873,8 @@ window.addEventListener('load', function(){
   renderer.setClearColor(0x0d0c0b, 1);
 
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-  camera.position.z = 3.8;
+  var camera = new THREE.PerspectiveCamera(58, 1, 0.1, 100);
+  camera.position.set(0, 0, 2.4);
 
   var rig = new THREE.Group();
   scene.add(rig);
@@ -885,7 +885,7 @@ window.addEventListener('load', function(){
   rig.add(sphereS, sphereW);
 
   function ring(opacity){
-    var r = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.011, 2, 120), new THREE.MeshBasicMaterial({color: 0xc8481a, transparent: true, opacity: opacity}));
+    var r = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.012, 2, 120), new THREE.MeshBasicMaterial({color: 0xc8481a, transparent: true, opacity: opacity}));
     rig.add(r); return r;
   }
   var r1 = ring(0.5), r2 = ring(0.35), r3 = ring(0.2);
@@ -894,7 +894,7 @@ window.addEventListener('load', function(){
 
   var pts = [];
   for(var i=0; i<300; i++){
-    var rad = 2.2 + Math.random()*1.6;
+    var rad = 1.6 + Math.random()*0.9;
     var th = Math.random()*Math.PI*2;
     var ph = Math.acos(2*Math.random()-1);
     pts.push(rad*Math.sin(ph)*Math.cos(th), rad*Math.sin(ph)*Math.sin(th), rad*Math.cos(ph));
