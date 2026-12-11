@@ -72,13 +72,9 @@ a { color: inherit; }
 img { display: block; }
 
 main > section, footer.closing {
-  height: calc(var(--h,1) * 100svh);
   padding-top: var(--padt);
   padding-bottom: calc(var(--padb) + var(--bar));
   position: relative;
-}
-@media (max-width: 639px) {
-  main > section, footer.closing { height: auto; min-height: calc(var(--hm,var(--h,1)) * 100lvh); }
 }
 
 .wrap { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
@@ -150,9 +146,22 @@ header.nav.nav--scrolled > .wrap {
 }
 @media (max-width: 639px) { #sc-canvas { opacity: .3; } }
 
+/* SIDE PROGRESS */
+.side-nav { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 90; display: flex; flex-direction: column; gap: 12px; }
+.side-nav a { position: relative; width: 22px; height: 22px; display: block; border-radius: 50%; }
+.side-nav a::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: color-mix(in srgb, var(--p-ink) 26%, transparent); transition: transform var(--m-in) var(--ease), background var(--m-in) var(--ease); }
+.side-nav a:hover::before { background: var(--p-ink); transform: scale(1.3); }
+.side-nav a[aria-current="true"]::before { background: var(--p-accent); transform: scale(1.15); }
+.side-nav svg { position: absolute; inset: 0; width: 22px; height: 22px; transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity var(--m-in) var(--ease); }
+.side-nav a[aria-current="true"] svg { opacity: 1; }
+.side-nav circle { fill: none; stroke-width: 1.5; }
+.side-nav .track { stroke: color-mix(in srgb, var(--p-ink) 12%, transparent); }
+.side-nav .bar { stroke: var(--p-accent); stroke-linecap: round; stroke-dasharray: 62.83; stroke-dashoffset: 62.83; }
+@media (max-width: 1023px) { .side-nav { display: none; } }
+
 /* HERO */
-.hero { height: 100svh; padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: var(--hpadb); display: flex; align-items: center; }
-@media (max-width: 639px) { .hero { height: 100lvh; align-items: flex-start; } }
+.hero { min-height: min(100svh, 820px); padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: var(--hpadb); display: flex; align-items: center; }
+@media (max-width: 639px) { .hero { min-height: 0; align-items: flex-start; } }
 
 .hero-text { display: grid; grid-template-columns: repeat(12,1fr); gap: 24px; align-items: center; width: 100%; }
 .hero-text__copy { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 24px; }
@@ -164,8 +173,8 @@ header.nav.nav--scrolled > .wrap {
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.8)} }
 @media (prefers-reduced-motion: reduce) { .hero-badge::before { animation: none; } }
 
-.hero h1 { font-size: clamp(40px,5vw,72px); line-height: 1.07; max-width: 10em; }
-.hero__lead { font-size: clamp(16px,1.2vw,20px); line-height: 1.65; color: var(--p-ink); max-width: 38ch; }
+.hero h1 { font-size: clamp(44px,6.4vw,96px); line-height: 1.02; max-width: 9em; }
+.hero__lead { font-size: clamp(17px,1.35vw,22px); line-height: 1.6; color: var(--p-ink); max-width: 36ch; }
 .hero__facts { font-size: 13px; font-weight: 500; color: var(--p-muted); display: flex; gap: 20px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent); }
 .hero__facts span { display: flex; align-items: center; gap: 5px; }
 
@@ -348,10 +357,20 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
   </div>
 </header>
 
+<nav class="side-nav" aria-label="Page sections">
+  <a href="#hero" aria-label="Hero"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#services" aria-label="Services"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#work-video" aria-label="Video work"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#work-web" aria-label="Web work"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#process" aria-label="Process"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#pricing" aria-label="Pricing"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+</nav>
+
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero" data-enter aria-labelledby="hero-h1">
+  <section class="hero" id="hero" data-enter aria-labelledby="hero-h1">
     <div class="wrap">
       <div class="hero-text">
         <div class="hero-text__copy">
@@ -695,6 +714,30 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
   window.addEventListener('scroll', function(){
     nav.classList.toggle('nav--scrolled', window.scrollY > 60);
   }, {passive:true});
+})();
+</script>
+<script>
+/* Side progress: active section and ring fill */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var bars = links.map(function(a){ return a.querySelector('.bar'); });
+  var C = 62.83;
+  function update(){
+    var mid = window.innerHeight * 0.5, active = 0;
+    targets.forEach(function(el, i){
+      if(!el) return;
+      var r = el.getBoundingClientRect();
+      if(r.top <= mid && r.bottom > mid) active = i;
+      var p = r.height ? (mid - r.top) / r.height : 0;
+      p = Math.max(0, Math.min(1, p));
+      bars[i].style.strokeDashoffset = C * (1 - p);
+    });
+    links.forEach(function(a, i){ a.setAttribute('aria-current', i === active ? 'true' : 'false'); });
+  }
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 <script src="assets/three.min.js"></script>
