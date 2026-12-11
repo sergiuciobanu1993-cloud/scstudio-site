@@ -114,6 +114,25 @@ a:hover{color:#C4B5FD}
 .port-card__desc{font-size:14px;line-height:1.5;color:var(--text-dim)}
 .port-card__link{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--accent-light)}
 
+/* Video cards */
+.vid-card{display:block;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--border);text-decoration:none;transition:border-color .3s,transform .3s}
+.vid-card:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-4px)}
+.vid-card__thumb{position:relative;width:100%;aspect-ratio:9/16;background:linear-gradient(135deg,#1a0533 0%,#0c0a1a 50%,#0a1628 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vid-card__thumb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(124,58,237,0.15),transparent 70%)}
+.vid-card__thumb--2{background:linear-gradient(135deg,#1a0a0a 0%,#1a1200 50%,#0a1a0a 100%)}
+.vid-card__thumb--2::before{background:radial-gradient(circle at 50% 40%,rgba(239,68,68,0.12),transparent 70%)}
+.vid-card__thumb--3{background:linear-gradient(135deg,#0a1a2a 0%,#0a2a3a 50%,#0a1a1a 100%)}
+.vid-card__thumb--3::before{background:radial-gradient(circle at 50% 40%,rgba(6,182,212,0.15),transparent 70%)}
+.vid-card__play{width:64px;height:64px;border-radius:50%;background:rgba(124,58,237,0.8);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);z-index:1;transition:transform .3s}
+.vid-card:hover .vid-card__play{transform:scale(1.1)}
+.vid-card__badge{position:absolute;bottom:12px;left:12px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);font-size:12px;color:rgba(255,255,255,0.8);font-weight:500}
+.vid-card__info{padding:16px}
+.vid-card__title{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white)}
+.vid-card__sub{font-size:13px;color:var(--text-muted);margin-top:4px}
+
+/* Browser mockup hover */
+.browser-link:hover .browser-overlay{opacity:1}
+
 /* Pricing */
 .pricing__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:48px}
 .price-card{padding:clamp(28px,4vw,40px) clamp(24px,3vw,32px);border-radius:20px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
@@ -254,20 +273,38 @@ a:hover{color:#C4B5FD}
       <h2 class="section__title">3D Animated Stories</h2>
       <p class="section__sub">Real episodes from our channels — this is what we deliver</p>
     </div>
-    <!-- TikTok Embeds Row -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:48px">
-      <div style="border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--border);padding:16px">
-        <div style="font-size:13px;font-weight:600;color:var(--accent-light);margin-bottom:8px">Dex & Luna — Romcom</div>
-        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@toontalesanimatedstories/video/7717482475072589058" data-video-id="7717482475072589058" style="max-width:100%;min-width:280px"><section></section></blockquote>
-      </div>
-      <div style="border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--border);padding:16px">
-        <div style="font-size:13px;font-weight:600;color:var(--accent-light);margin-bottom:8px">Christmas Special</div>
-        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@toontalesanimatedstories/video/7717420433213033750" data-video-id="7717420433213033750" style="max-width:100%;min-width:280px"><section></section></blockquote>
-      </div>
-      <div style="border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--border);padding:16px">
-        <div style="font-size:13px;font-weight:600;color:var(--accent-light);margin-bottom:8px">Ice Ice Baby</div>
-        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@toontalesanimatedstories/video/7716328504094215446" data-video-id="7716328504094215446" style="max-width:100%;min-width:280px"><section></section></blockquote>
-      </div>
+    <!-- Video Cards — click to watch on TikTok -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:48px">
+      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7717482475072589058" target="_blank" rel="noopener" class="vid-card">
+        <div class="vid-card__thumb">
+          <div class="vid-card__play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-card__badge">269 views</div>
+        </div>
+        <div class="vid-card__info">
+          <div class="vid-card__title">Dex & Luna — Romcom</div>
+          <div class="vid-card__sub">3D animated romance · 30s episode</div>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7717419116038016278" target="_blank" rel="noopener" class="vid-card">
+        <div class="vid-card__thumb vid-card__thumb--2">
+          <div class="vid-card__play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-card__badge">366 views</div>
+        </div>
+        <div class="vid-card__info">
+          <div class="vid-card__title">Funny Paws — Christmas</div>
+          <div class="vid-card__sub">3D animated cat stories · Holiday special</div>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7716328504094215446" target="_blank" rel="noopener" class="vid-card">
+        <div class="vid-card__thumb vid-card__thumb--3">
+          <div class="vid-card__play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-card__badge">233 views</div>
+        </div>
+        <div class="vid-card__info">
+          <div class="vid-card__title">Ice Ice Baby</div>
+          <div class="vid-card__sub">3D animated winter story · Kids series</div>
+        </div>
+      </a>
     </div>
     <!-- Channel links -->
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px">
@@ -302,10 +339,13 @@ a:hover{color:#C4B5FD}
         </div>
         <div style="flex:1;padding:6px 16px;border-radius:8px;background:rgba(255,255,255,0.05);font-size:13px;color:var(--text-muted);font-family:monospace">moldovarp.md</div>
       </div>
-      <!-- Site preview as iframe -->
-      <div style="position:relative;width:100%;height:0;padding-bottom:50%;overflow:hidden">
-        <iframe src="https://moldovarp.md" style="position:absolute;inset:0;width:100%;height:100%;border:none;transform:scale(1);transform-origin:top left" loading="lazy" title="Moldova RP Portal"></iframe>
-      </div>
+      <!-- Site preview as screenshot -->
+      <a href="https://moldovarp.md" target="_blank" rel="noopener" class="browser-link" style="display:block;position:relative">
+        <img src="./moldovarp-preview.jpg" alt="Moldova RP Portal — full-stack web portal" style="width:100%;display:block" loading="lazy">
+        <div class="browser-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);opacity:0;transition:opacity .3s">
+          <div style="padding:12px 24px;border-radius:12px;background:rgba(99,102,241,0.9);color:#fff;font-size:14px;font-weight:600;backdrop-filter:blur(8px)">Visit moldovarp.md &rarr;</div>
+        </div>
+      </a>
     </div>
     <div style="text-align:center;margin-top:24px">
       <p style="font-size:15px;color:var(--text-dim);max-width:600px;margin:0 auto;line-height:1.6">Full-stack web portal for Moldova RP gaming community: Node.js backend, admin panel, live log search, Discord bot integration, role management and Railway deploy. Frontend, backend and content — all built by us.</p>
@@ -611,6 +651,5 @@ function animate(time) {
 }
 animate(0);
 </script>
-<script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
