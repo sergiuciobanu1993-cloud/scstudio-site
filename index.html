@@ -275,6 +275,45 @@ html.m-enter-done .hero-text__visual  { transition-delay: 100ms; }
 .tech-tags { display:flex; flex-wrap:wrap; gap:8px; }
 .tech-tag { font-size:12px; font-weight:500; color:var(--p-muted); background:color-mix(in srgb,var(--p-ink) 7%,transparent); border-radius:4px; padding:4px 10px; letter-spacing:.03em; }
 
+/* APP DASHBOARD MOCK */
+.app-head { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:end; margin-bottom:32px; }
+.app-head h2 { font-size:clamp(28px,3.5vw,48px); }
+.app-head p { font-size:16px; line-height:1.65; color:var(--p-ink); max-width:46ch; justify-self:end; }
+@media (max-width: 767px) { .app-head { grid-template-columns:1fr; gap:14px; } .app-head p { justify-self:start; } }
+.app-frame { height:auto; min-height:0; }
+.app { display:grid; grid-template-columns:210px 1fr; background:var(--p-bg); min-height:520px; }
+.app-side { background:var(--p-inv-bg); color:var(--p-inv-ink); padding:22px 16px; display:flex; flex-direction:column; gap:28px; }
+.app-brand { display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; padding:0 8px; }
+.app-brand i { width:22px; height:22px; border-radius:50%; background:var(--p-inv-accent); display:block; }
+.app-nav { display:flex; flex-direction:column; gap:4px; }
+.app-nav a { font-size:14px; color:var(--p-inv-muted); padding:9px 10px; border-radius:8px; text-decoration:none; transition:background var(--m-in) var(--ease), color var(--m-in) var(--ease); }
+.app-nav a:hover { color:var(--p-inv-ink); background:rgba(255,255,255,.05); }
+.app-nav a.is-on { background:rgba(255,255,255,.09); color:var(--p-inv-ink); }
+.app-main { padding:22px 24px 24px; display:flex; flex-direction:column; gap:20px; min-width:0; }
+.app-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.app-stat { background:#fff; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
+.app-stat span { font-size:12px; color:var(--p-muted); }
+.app-stat strong { font-family:var(--font-display); font-weight:400; font-size:34px; line-height:1; }
+.app-stat em { font-style:normal; font-size:12px; color:var(--p-accent); font-weight:500; }
+.app-bars { display:flex; align-items:flex-end; gap:5px; height:26px; margin-top:2px; }
+.app-bars i { flex:1; background:color-mix(in srgb,var(--p-ink) 16%,transparent); border-radius:3px 3px 0 0; display:block; }
+.app-bars i:last-child { background:var(--p-accent); }
+.kanban { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; overflow-x:auto; }
+.kcol { display:flex; flex-direction:column; gap:10px; min-width:150px; }
+.kcol-h { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:500; color:var(--p-muted); padding:0 2px 6px; border-bottom:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); }
+.kcol-h b { font-weight:500; background:color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:999px; padding:1px 8px; font-size:12px; }
+.kcard { background:#fff; border:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; transition:transform var(--m-in) var(--ease), box-shadow var(--m-in) var(--ease); }
+.kcard strong { font-size:14px; font-weight:500; }
+.kcard p { font-size:12.5px; line-height:1.5; color:var(--p-muted); }
+.kmeta { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:11.5px; color:var(--p-muted); }
+.kmeta i { font-style:normal; width:22px; height:22px; border-radius:50%; background:color-mix(in srgb,var(--p-ink) 9%,transparent); display:grid; place-items:center; font-size:10px; font-weight:500; color:var(--p-ink); }
+.kcard.is-dark { background:var(--p-inv-bg); border-color:var(--p-inv-bg); color:var(--p-inv-ink); }
+.kcard.is-dark p, .kcard.is-dark .kmeta { color:var(--p-inv-muted); }
+.kcard.is-dark .kmeta i { background:var(--p-inv-accent); color:#fff; }
+@media (hover: hover) and (pointer: fine) { .kcard:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.08); } }
+@media (max-width: 1023px) { .kanban { grid-template-columns:repeat(4,150px); } }
+@media (max-width: 767px) { .app { grid-template-columns:1fr; } .app-side { display:none; } .app-stats { grid-template-columns:1fr; } .app-main { padding:16px; } }
+
 /* PROCESS */
 .proc-layout { height:100%; display:flex; flex-direction:column; justify-content:center; }
 .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px; }
@@ -363,6 +402,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
 <nav class="side-nav" aria-label="Page sections">
   <a href="#hero" aria-label="Hero"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
   <a href="#services" aria-label="Services"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
+  <a href="#work-app" aria-label="Dashboards"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
   <a href="#work-video" aria-label="Video work"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
   <a href="#work-web" aria-label="Web work"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
   <a href="#process" aria-label="Process"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="10"/><circle class="bar" cx="11" cy="11" r="10"/></svg></a>
@@ -544,6 +584,65 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
     </div>
   </section>
 
+  <!-- WORK APP -->
+  <section id="work-app" style="--h:1">
+    <div class="wrap">
+      <div class="app-head">
+        <h2>Client dashboards</h2>
+        <p>Enquiries, quotes and delivery in one place. A login, a database and a live deploy, built to order. Demo data shown.</p>
+      </div>
+      <div class="browser-frame app-frame">
+        <div class="browser-bar">
+          <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
+          <div class="browser-url">app.brightline.example</div>
+        </div>
+        <div class="app">
+          <aside class="app-side" aria-hidden="true">
+            <div class="app-brand"><i></i>Brightline</div>
+            <nav class="app-nav">
+              <a class="is-on">Pipeline</a>
+              <a>Clients</a>
+              <a>Quotes</a>
+              <a>Delivery</a>
+              <a>Settings</a>
+            </nav>
+          </aside>
+          <div class="app-main" aria-hidden="true">
+            <div class="app-stats">
+              <div class="app-stat"><span>New enquiries</span><strong>24</strong><em>+8 this week</em></div>
+              <div class="app-stat"><span>Open quotes</span><strong>11</strong><em>£14,300 in value</em></div>
+              <div class="app-stat"><span>Win rate</span><strong>68%</strong><div class="app-bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:68%"></i></div></div>
+            </div>
+            <div class="kanban">
+              <div class="kcol">
+                <div class="kcol-h"><span>Enquiry</span><b>3</b></div>
+                <div class="kcard"><strong>Corner Bakery</strong><p>Online orders page</p><div class="kmeta"><span>18 Apr</span><i>AB</i></div></div>
+                <div class="kcard"><strong>Glow Studio</strong><p>Booking form and timetable</p><div class="kmeta"><span>21 Apr</span><i>MK</i></div></div>
+                <div class="kcard"><strong>Harbour Tours</strong><p>Landing page with payments</p><div class="kmeta"><span>25 Apr</span><i>JS</i></div></div>
+              </div>
+              <div class="kcol">
+                <div class="kcol-h"><span>Quote sent</span><b>3</b></div>
+                <div class="kcard is-dark"><strong>Lumen Records</strong><p>Artist site and merch store</p><div class="kmeta"><span>14 Apr</span><i>TR</i></div></div>
+                <div class="kcard"><strong>Pixel Gym</strong><p>Class booking portal</p><div class="kmeta"><span>11 Apr</span><i>LS</i></div></div>
+                <div class="kcard"><strong>Riverside Dental</strong><p>Patient portal and forms</p><div class="kmeta"><span>09 Apr</span><i>DP</i></div></div>
+              </div>
+              <div class="kcol">
+                <div class="kcol-h"><span>In production</span><b>2</b></div>
+                <div class="kcard"><strong>Tidewater Cafe</strong><p>Menu and ordering</p><div class="kmeta"><span>02 May</span><i>AB</i></div></div>
+                <div class="kcard"><strong>Oakline Estates</strong><p>Listings admin panel</p><div class="kmeta"><span>06 May</span><i>MK</i></div></div>
+              </div>
+              <div class="kcol">
+                <div class="kcol-h"><span>Delivered</span><b>2</b></div>
+                <div class="kcard"><strong>Nova Yoga</strong><p>Booking site, live on Railway</p><div class="kmeta"><span>Done</span><i>JS</i></div></div>
+                <div class="kcard"><strong>Fenwick Press</strong><p>Catalogue with search</p><div class="kmeta"><span>Done</span><i>TR</i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section id="process" style="--h:1" class="ground-surface">
     <div class="wrap">
@@ -688,6 +787,7 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
           <ul>
             <li><a href="#work-video">Animated episodes</a></li>
             <li><a href="#work-web">Web projects</a></li>
+            <li><a href="#work-app">Dashboards</a></li>
           </ul>
         </div>
         <div class="footer-col">
