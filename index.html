@@ -528,104 +528,149 @@ a:hover{color:#C4B5FD}
 })();
 </script>
 
-<!-- THREE.JS SCENE — Spid-B Bot -->
+<!-- THREE.JS SCENE — SC Crystal Sphere -->
 <script type="module">
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {FontLoader} from 'three/addons/loaders/FontLoader.js';
+import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
 
 const canvas = document.getElementById('hero-canvas');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
+renderer.toneMappingExposure = 1.6;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
-camera.position.set(0, 0.5, 5);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+camera.position.set(0, 0.5, 6);
 
-// Dramatic lighting
-scene.add(new THREE.AmbientLight(0x1a1a3e, 0.5));
-const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
-keyLight.position.set(3, 4, 5);
-scene.add(keyLight);
-const purpleLight = new THREE.PointLight(0x7c3aed, 3, 15);
-purpleLight.position.set(-3, 2, 3);
-scene.add(purpleLight);
-const cyanLight = new THREE.PointLight(0x06b6d4, 2.5, 15);
-cyanLight.position.set(3, -1, 2);
-scene.add(cyanLight);
-const pinkLight = new THREE.PointLight(0xec4899, 1.5, 12);
-pinkLight.position.set(0, -3, 4);
-scene.add(pinkLight);
-const rimLight = new THREE.PointLight(0x6366f1, 2, 10);
-rimLight.position.set(0, 2, -3);
-scene.add(rimLight);
+// Post-processing
+let composer;
+function setupComposer(w, h) {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 1.2, 0.4, 0.2);
+  composer.addPass(bloom);
+}
 
-// Loading indicator
-const loadEl = document.createElement('div');
-loadEl.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;color:#A78BFA;font-family:Space Grotesk,sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase';
-loadEl.textContent = 'Loading 3D model...';
-document.querySelector('.hero').appendChild(loadEl);
+const group = new THREE.Group();
 
-// Load model
-let model = null;
-const loader = new GLTFLoader();
-loader.load('./spider.glb',
-  (gltf) => {
-    model = gltf.scene;
-    const box = new THREE.Box3().setFromObject(model);
-    const size = box.getSize(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z);
-    const scale = 2.8 / maxDim;
-    model.scale.set(scale, scale, scale);
-    const center = box.getCenter(new THREE.Vector3());
-    model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
-    model.traverse((child) => {
-      if (child.isMesh) {
-        child.material.envMapIntensity = 1.5;
-        if (child.material.metalness !== undefined) {
-          child.material.metalness = Math.max(child.material.metalness, 0.3);
-          child.material.roughness = Math.min(child.material.roughness, 0.6);
-        }
-      }
-    });
-    scene.add(model);
-    loadEl.remove();
-  },
-  (xhr) => {
-    if (xhr.total > 0) loadEl.textContent = 'Loading 3D model... ' + Math.round(xhr.loaded / xhr.total * 100) + '%';
-  },
-  (err) => {
-    console.warn('GLB failed:', err);
-    loadEl.textContent = '';
-  }
-);
+// Glass sphere
+const sphereMat = new THREE.MeshPhysicalMaterial({
+  color: 0x7c3aed, metalness: 0.05, roughness: 0.05, transmission: 0.92,
+  thickness: 2, ior: 1.45, clearcoat: 1, clearcoatRoughness: 0,
+  emissive: 0x2d1065, emissiveIntensity: 0.15, transparent: true, opacity: 0.85
+});
+const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 4), sphereMat);
+group.add(sphere);
+
+// Inner energy core
+const energyMat = new THREE.MeshStandardMaterial({color:0xffffff, emissive:0x818cf8, emissiveIntensity:2.5});
+const energy = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 24), energyMat);
+group.add(energy);
+
+// SC text inside sphere — built from geometry since FontLoader needs a hosted font
+// S letter
+const sMat = new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xa78bfa, emissiveIntensity:1.5, metalness:0.9, roughness:0.1});
+const sG = new THREE.Group();
+sG.add(new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.15), sMat)); sG.children[0].position.set(0, 0.3, 0);
+sG.add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.22, 0.15), sMat)); sG.children[1].position.set(-0.225, 0.19, 0);
+sG.add(new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.15), sMat)); sG.children[2].position.set(0, 0, 0);
+sG.add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.22, 0.15), sMat)); sG.children[3].position.set(0.225, -0.19, 0);
+sG.add(new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.15), sMat)); sG.children[4].position.set(0, -0.3, 0);
+sG.position.x = -0.4;
+group.add(sG);
+
+// C letter
+const cMat = new THREE.MeshStandardMaterial({color:0xffffff, emissive:0x67e8f9, emissiveIntensity:1.5, metalness:0.9, roughness:0.1});
+const cG = new THREE.Group();
+cG.add(new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.15), cMat)); cG.children[0].position.set(0, 0.3, 0);
+cG.add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.7, 0.15), cMat)); cG.children[1].position.set(-0.225, 0, 0);
+cG.add(new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.15), cMat)); cG.children[2].position.set(0, -0.3, 0);
+cG.position.x = 0.35;
+group.add(cG);
+
+// DNA helix orbiting
+const h1 = [], h2 = [];
+for (let i = 0; i < 100; i++) {
+  const a = (i / 100) * Math.PI * 5;
+  const y = (i / 100 - 0.5) * 5;
+  h1.push(new THREE.Vector3(Math.cos(a) * 1.8, y, Math.sin(a) * 1.8));
+  h2.push(new THREE.Vector3(Math.cos(a + Math.PI) * 1.8, y, Math.sin(a + Math.PI) * 1.8));
+}
+const tMat1 = new THREE.MeshStandardMaterial({color:0x06b6d4, emissive:0x06b6d4, emissiveIntensity:0.7, metalness:0.9, roughness:0.1});
+const tMat2 = new THREE.MeshStandardMaterial({color:0x7c3aed, emissive:0x7c3aed, emissiveIntensity:0.7, metalness:0.9, roughness:0.1});
+group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(h1), 160, 0.02, 6, false), tMat1));
+group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(h2), 160, 0.02, 6, false), tMat2));
+
+// Bridges
+const bMat = new THREE.MeshStandardMaterial({color:0x6366f1, emissive:0x6366f1, emissiveIntensity:0.3});
+for (let i = 0; i < 100; i += 5) {
+  const p1 = h1[i], p2 = h2[i];
+  const mid = new THREE.Vector3().lerpVectors(p1, p2, 0.5);
+  const d = p1.distanceTo(p2);
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, d, 4), bMat);
+  b.position.copy(mid); b.lookAt(p2); b.rotateX(Math.PI/2);
+  group.add(b);
+}
+
+// Orbital rings
+const rMat1 = new THREE.MeshStandardMaterial({color:0x06b6d4, emissive:0x06b6d4, emissiveIntensity:1, side:2});
+const rMat2 = new THREE.MeshStandardMaterial({color:0x7c3aed, emissive:0x7c3aed, emissiveIntensity:0.8, side:2});
+const rMat3 = new THREE.MeshStandardMaterial({color:0xec4899, emissive:0xec4899, emissiveIntensity:0.6, side:2});
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.012, 8, 128), rMat1);
+ring1.rotation.x = Math.PI * 0.5; group.add(ring1);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3, 0.01, 8, 128), rMat2);
+ring2.rotation.set(Math.PI*0.35, 0, Math.PI*0.2); group.add(ring2);
+const ring3 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.008, 8, 128), rMat3);
+ring3.rotation.set(Math.PI*0.65, 0, -Math.PI*0.15); group.add(ring3);
+
+// Floating crystal shards
+const shardMat = new THREE.MeshPhysicalMaterial({color:0xc4b5fd, metalness:0.3, roughness:0.1, transmission:0.5, thickness:0.5, clearcoat:1, emissive:0x7c3aed, emissiveIntensity:0.2});
+const shards = [];
+for (let i = 0; i < 10; i++) {
+  const sh = new THREE.Mesh(new THREE.OctahedronGeometry(0.06+Math.random()*0.1), shardMat);
+  const a = (i/10)*Math.PI*2, r = 1.2+Math.random()*0.3;
+  sh.position.set(Math.cos(a)*r, (Math.random()-0.5)*1.2, Math.sin(a)*r);
+  sh.userData = {a, r, sp: 0.3+Math.random()*0.4, yO: sh.position.y};
+  shards.push(sh); group.add(sh);
+}
+
+scene.add(group);
 
 // Particles
-const pCount = 300;
 const pGeo = new THREE.BufferGeometry();
-const pPos = new Float32Array(pCount * 3);
-for (let i = 0; i < pCount; i++) {
-  pPos[i*3] = (Math.random()-0.5)*25;
-  pPos[i*3+1] = (Math.random()-0.5)*25;
-  pPos[i*3+2] = (Math.random()-0.5)*15 - 3;
-}
+const pPos = new Float32Array(400 * 3);
+for (let i = 0; i < 400*3; i++) pPos[i] = (Math.random()-0.5)*20;
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x6366f1, size:0.03, transparent:true, opacity:0.5}));
+const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x6366f1, size:0.025, transparent:true, opacity:0.4}));
 scene.add(particles);
 
-// Mouse
-let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
-document.addEventListener('mousemove', (e) => {
-  targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-  targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-});
+// Lighting
+scene.add(new THREE.AmbientLight(0x0a0a2e, 0.6));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(4, 5, 5); scene.add(keyLight);
+const purpleLight = new THREE.PointLight(0x7c3aed, 3.5, 20);
+purpleLight.position.set(-4, 3, 3); scene.add(purpleLight);
+const cyanLight = new THREE.PointLight(0x06b6d4, 3, 20);
+cyanLight.position.set(4, -2, 2); scene.add(cyanLight);
+const pinkLight = new THREE.PointLight(0xec4899, 1.5, 15);
+pinkLight.position.set(0, -4, 4); scene.add(pinkLight);
+
+// Mouse tracking
+let mouseX=0, mouseY=0, tX=0, tY=0;
+document.addEventListener('mousemove', e => { tX=(e.clientX/window.innerWidth-0.5)*2; tY=(e.clientY/window.innerHeight-0.5)*2; });
 
 // Resize
 function resize() {
   const hero = document.querySelector('.hero');
-  renderer.setSize(hero.offsetWidth, hero.offsetHeight);
-  camera.aspect = hero.offsetWidth / hero.offsetHeight;
+  const w = hero.offsetWidth, h = hero.offsetHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  setupComposer(w, h);
 }
 window.addEventListener('resize', resize);
 resize();
@@ -634,20 +679,47 @@ resize();
 function animate(time) {
   requestAnimationFrame(animate);
   const t = time * 0.001;
-  mouseX += (targetX - mouseX) * 0.05;
-  mouseY += (targetY - mouseY) * 0.05;
-  if (model) {
-    model.rotation.y = t * 0.15 + mouseX * 0.4;
-    model.rotation.x = Math.sin(t * 0.3) * 0.08 + mouseY * 0.15;
-    model.position.y = Math.sin(t * 0.5) * 0.15;
-  }
-  purpleLight.position.x = Math.sin(t * 0.4) * 4;
-  purpleLight.position.z = Math.cos(t * 0.4) * 4;
-  cyanLight.position.x = Math.cos(t * 0.3) * 3;
-  cyanLight.position.y = Math.sin(t * 0.5) * 2;
-  particles.rotation.y = t * 0.015;
-  particles.rotation.x = t * 0.008;
-  renderer.render(scene, camera);
+  mouseX += (tX - mouseX) * 0.04;
+  mouseY += (tY - mouseY) * 0.04;
+
+  // Sphere breathe
+  const s = 1 + Math.sin(t*1.2)*0.04;
+  sphere.scale.set(s, s, s);
+  sphere.rotation.y = t*0.2;
+
+  // Energy pulse
+  const es = 0.7 + Math.sin(t*2.5)*0.3;
+  energy.scale.set(es, es, es);
+
+  // Group slow rotation + mouse
+  group.rotation.y = t*0.08 + mouseX*0.3;
+  group.rotation.x = Math.sin(t*0.2)*0.03 + mouseY*0.1;
+  group.position.y = Math.sin(t*0.6)*0.08;
+
+  // Rings
+  ring1.rotation.z = t*0.12;
+  ring2.rotation.z = Math.PI*0.2 + t*0.1;
+  ring3.rotation.z = -Math.PI*0.15 - t*0.08;
+
+  // Shards
+  shards.forEach(sh => {
+    sh.userData.a += 0.004*sh.userData.sp;
+    sh.position.x = Math.cos(sh.userData.a)*sh.userData.r;
+    sh.position.z = Math.sin(sh.userData.a)*sh.userData.r;
+    sh.position.y = sh.userData.yO + Math.sin(t*1.5+sh.userData.a)*0.15;
+    sh.rotation.x = t*sh.userData.sp;
+  });
+
+  // Lights
+  purpleLight.position.x = Math.sin(t*0.35)*5;
+  purpleLight.position.z = Math.cos(t*0.35)*5;
+  cyanLight.position.x = Math.cos(t*0.25)*4;
+  cyanLight.position.y = Math.sin(t*0.4)*3;
+
+  particles.rotation.y = t*0.012;
+  particles.rotation.x = t*0.006;
+
+  composer.render();
 }
 animate(0);
 </script>
