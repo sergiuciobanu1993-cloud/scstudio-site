@@ -1,0 +1,1854 @@
+{
+ "start": "2026-12-11T17:58:38.161Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 1,
+ "status": "done",
+ "history": [
+  {
+   "at": "2026-12-11T18:01:07.971Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 46,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "46 FAILs remain (not checked: check.mjs could not run (exit 1: Error: Cannot find module '/root/.claude/skills/synced/02eb3dc6-8080-4f6f-b3a8-4b039c4f2edc_fc958"
+  },
+  {
+   "at": "2026-12-11T18:01:32.355Z",
+   "mode": "done",
+   "status": "done",
+   "reason": "user wants to pick a reference site first and rebuild from that style",
+   "round": 0
+  },
+  {
+   "at": "2026-12-11T18:01:35.506Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-11T18:03:57.797Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "animated video clips and web design",
+  "primary": "Start a project",
+  "rounds": 3,
+  "start": "2026-12-11T17:58:38.161Z",
+  "by": "gate.mjs --start"
+ },
+ "roundKey": "5cabe1f858a89c90:da39a3ee",
+ "roundFree": true,
+ "idleFree": false,
+ "blockKey": "5cabe1f858a89c90:da39a3ee",
+ "fp": "5cabe1f858a89c90",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the stylesheet https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap did not load (ERR_TUNNEL_CONNECTION_FAILED): everything here was measured without it",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "assets"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "empty-visual",
+    "where": "canvas#hero-canvas",
+    "msg": "the canvas shows nothing here: 100% of it is one colour (#05050f)",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "canvas#hero-canvas"
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "(the first screen)",
+    "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "(the first screen)"
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "nav#glassNav \"Home Services Work Pricing Contact\"",
+    "msg": "sits on top of the text \"£200\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "nav#glassNav \"Home Services Work Pricing Contact\""
+    ]
+   },
+   {
+    "check": "fold-cut",
+    "where": "div.container.stats > div.stats__grid > div.stat:nth-of-type(3) > div.stat__num \"48h\"",
+    "msg": "a 36px line is sliced by the bottom of the first screen (23px of it below the fold)",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "fold-cut"
+    ],
+    "wheres": [
+     "div.container.stats > div.stats__grid > div.stat:nth-of-type(3) > div.stat__num \"48h\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: soft, fill #7c3aed, outline #7c3aed x1 (\"Get in touch\"); soft, fill gradient x3 (\"Start a project\"); round, fill gradient, outline #7c3aed x4 (\"Services\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "section#services > div.container > h2.section__title \"Two crafts, one studio.\"",
+    "msg": "\"Two crafts, one studio.\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Ready to stand out?\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "section#services > div.container > h2.section__title \"Two crafts, one studio.\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(4) \"Explainers\"",
+    "msg": "body text over a effect reads at 4.3:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"– £150\", \"45–60 seconds\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(4) \"Explainers\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.container.stats > div.stats__grid > div.stat:nth-of-type(1) > div.stat__label \"VIDEOS MADE\"",
+    "msg": "a caption, label or muted line in #64748b on #050510 reads 4.26:1 (needs 4.5:1); 14 like it, like \"LIVE CHANNELS\", \"AVG DELIVERY\", \"REPLY TIME\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.container.stats > div.stats__grid > div.stat:nth-of-type(1) > div.stat__label \"VIDEOS MADE\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.container > div:nth-of-type(2) > div > div:nth-of-type(2) \"moldovarp.md\"",
+    "msg": "a caption, label or muted line in #64748b on #111111 reads 3.97:1 (needs 4.5:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.container > div:nth-of-type(2) > div > div:nth-of-type(2) \"moldovarp.md\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "footer > div.container.footer > div.footer__copy \"© 2026 SCStudio · England, UK\"",
+    "msg": "a caption, label or muted line in #334155 on #050510 reads 1.96:1 (needs 4.5:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "footer > div.container.footer > div.footer__copy \"© 2026 SCStudio · England, UK\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\"",
+    "msg": "a caption, label or muted line in #475569 on #050510 reads 2.68:1 (needs 4.5:1); 3 like it, like \"YouTube\", \"Email\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\""
+    ]
+   },
+   {
+    "check": "links",
+    "where": "nav#glassNav > a.glass-nav__item.active \"Home\"",
+    "msg": "\"Home\" goes to \"#\", nowhere",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "nav#glassNav > a.glass-nav__item.active \"Home\""
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "canvas#hero-canvas",
+    "msg": "a service page (--type) draws particles: particle code (THREE.Points): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+    "fix": "take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "canvas#hero-canvas"
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#services \"Two crafts, one studio.\"",
+    "msg": "the section is 1134px tall (1.26 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 2029px) shows 234px of it and 666px of the next section, its heading \"3D Animated Stories\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#services \"Two crafts, one studio.\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section.hero \"Animated videos that sell your product\"",
+    "msg": "57% of the section is empty: 32px under its last (div.stats__grid), 54% beside content that covers under half the container, in its 1129px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section.hero \"Animated videos that sell your product\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#contact \"Ready to stand out?\"",
+    "msg": "77% of the section is empty: 48px above its first content, 48px under its last (div.email-display), 54% beside content that covers under half the container, in its 415px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#contact \"Ready to stand out?\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(2) \"Work\"",
+    "msg": "Tab stop 2, a \"Work\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(2) \"Work\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(3) \"Pricing\"",
+    "msg": "Tab stop 3, a \"Pricing\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(3) \"Pricing\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "section.hero:nth-of-type(1) > div.container:nth-of-type(2) > nav.hero__nav > a.btn.btn--nav \"Get in touch\"",
+    "msg": "Tab stop 4, a \"Get in touch\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "section.hero:nth-of-type(1) > div.container:nth-of-type(2) > nav.hero__nav > a.btn.btn--nav \"Get in touch\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "section.hero:nth-of-type(1) > div.container.hero__content:nth-of-type(3) > div.hero__buttons:nth-of-type(2) > a.btn.btn--primary:nth-of-type(1) \"Start a project\"",
+    "msg": "Tab stop 5, a \"Start a project\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "section.hero:nth-of-type(1) > div.container.hero__content:nth-of-type(3) > div.hero__buttons:nth-of-type(2) > a.btn.btn--primary:nth-of-type(1) \"Start a project\""
+    ]
+   },
+   {
+    "check": "hero-enter",
+    "where": "section.hero",
+    "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+    "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-enter"
+    ],
+    "wheres": [
+     "section.hero"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "section.hero \"SCStudio Services Work Pricing Get in to\"",
+    "msg": "the hero ends at 1129px on a 900px screen, 229px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "section.hero \"SCStudio Services Work Pricing Get in to\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer \"© 2026 SCStudio · England, UK TikTok You\"",
+    "msg": "the section is 73px tall (0.1 screens), 827px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer \"© 2026 SCStudio · England, UK TikTok You\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#contact \"Ready to stand out? Tell me what you nee\"",
+    "msg": "the section is 615px tall (0.7 screens), 285px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#contact \"Ready to stand out? Tell me what you nee\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#work \"Our Work — Video 3D Animated Stories Rea\"",
+    "msg": "the section is 1157px tall (1.3 screens), 257px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"What I do Two crafts, on\", \"Pricing Transparent pric\", \"Our Work — Web Web Desig\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#work \"Our Work — Video 3D Animated Stories Rea\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#work > div.container > div:nth-of-type(1) > h2.section__title \"3D Animated Stories\"",
+    "msg": "the screen at scroll 1800px (stride 2) shows 437px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#work > div.container > div:nth-of-type(1) > h2.section__title \"3D Animated Stories\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div.container > div.cta > div.cta__inner > h2.section__title \"Ready to stand out?\"",
+    "msg": "the screen at scroll 4500px (stride 5) shows 259px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div.container > div.cta > div.cta__inner > h2.section__title \"Ready to stand out?\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section.hero \"SCStudio Services Work Pricing Get in to\"",
+    "msg": "the screen at scroll 900px (stride 1) shows 229px of section 1 and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4929px, scroll 3600px, scroll 2700px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section.hero \"SCStudio Services Work Pricing Get in to\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.hero \"SCStudio Services Work Pricing Get in to\"",
+    "msg": "the content of section 1 runs 0px from the left and 270px from the right (read from its outermost blocks: no .wrap): the page's container starts at 120px; 0 and 270px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.hero \"SCStudio Services Work Pricing Get in to\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#services \"What I do Two crafts, one studio. Animat\"",
+    "msg": "a <section> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 16 more like it: \"Our Work — Video 3D Anim\", \"Our Work — Web Web Desig\", \"Pricing Transparent pric\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#services \"What I do Two crafts, one studio. Animat\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.hero > div.hero__grid",
+    "msg": "a box runs 0-1440px, outside the container lines of section 1 at 0-1170px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.hero > div.hero__grid"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#work > div.portfolio__bg",
+    "msg": "a box runs 0-1440px, outside the container lines of section 3 at 120-1320px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#work > div.portfolio__bg"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#pricing > div.container > div:nth-of-type(1) > div.section__eyebrow \"Pricing\"",
+    "msg": "1 text block starts on a left line at x 686, 566px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (and 24 more like it: x 645, x 638, x 616) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#pricing > div.container > div:nth-of-type(1) > div.section__eyebrow \"Pricing\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#work > div.container > div:nth-of-type(1) > div.section__eyebrow \"Our Work — Video\"",
+    "msg": "\"Our Work — Video\" is set centred across 1104px, over half the 1200px container: text that wide is set left (and 9 more like it: \"3D Animated Stories\", \"Real episodes from our c\", \"Our Work — Web\") (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#work > div.container > div:nth-of-type(1) > div.section__eyebrow \"Our Work — Video\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.hero > div.container.hero__content > h1.hero__title > span.gradient \"sell your product\"",
+    "msg": "a box over half the container wide runs 408-1032px, not on the container's lines at 0-1170px (and 7 more like it: section.hero > div.hero__grid, \"moldovarp.md Visit moldo\", section#work > div.portfolio__bg) (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.hero > div.container.hero__content > h1.hero__title > span.gradient \"sell your product\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#services > div.container > div.services__stack > div.row-2 \"Web Design & Dev Landing pages, full web\"",
+    "msg": "a row of 2 items: its first item starts at 168px, the container's left line at 120px; its last item ends at 1272px, the container's right line at 1320px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#services > div.container > div.services__stack > div.row-2 \"Web Design & Dev Landing pages, full web\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#work > div.container > div:nth-of-type(2) \"269 views Dex & Luna — Romcom 3D animate\"",
+    "msg": "a row of 3 items: its first item starts at 168px, the container's left line at 120px; its last item ends at 1272px, the container's right line at 1320px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#work > div.container > div:nth-of-type(2) \"269 views Dex & Luna — Romcom 3D animate\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#pricing > div.container > div.pricing__grid \"Short clip £30 – £60 15–30 seconds Full \"",
+    "msg": "a row of 3 items: its first item starts at 168px, the container's left line at 120px; its last item ends at 1272px, the container's right line at 1320px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#pricing > div.container > div.pricing__grid \"Short clip £30 – £60 15–30 seconds Full \""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "nav#glassNav \"Contact\"",
+    "msg": "sits on top of the text \"© 2026 SCStudio · England, UK\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "nav#glassNav \"Contact\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "nav#glassNav \"Contact\"",
+    "msg": "at the end of the page the fixed bar covers \"© 2026 SCStudio · England, UK\": the page cannot scroll further, so it stays under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "nav#glassNav \"Contact\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\"",
+    "msg": "a 41x16px tap target (and 1 more like it on this screen): 0px from the next one (\"Pricing\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\""
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "section.section:nth-of-type(4) > div.container \"OUR WORK — WEB Web Design & Development \"",
+    "msg": "3 rows start at 3 different left offsets (+41, +13, +0px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "section.section:nth-of-type(4) > div.container \"OUR WORK — WEB Web Design & Development \""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(3) \"Kids stories\"",
+    "msg": "body text over a effect reads at 4.1:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"– £150\", \"45–60 seconds\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(3) \"Kids stories\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section.section:nth-of-type(4) \"Web Design & Development\"",
+    "msg": "the section is 688px tall (0.82 screens at 390x844), shorter than the screen: its tile (the screen from its top) shows 688px of it and 156px of the next section, its heading \"Transparent pricing\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section.section:nth-of-type(4) \"Web Design & Development\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-actions",
+    "where": "section.hero > div.container:nth-of-type(2) > nav.hero__nav > a.btn.btn--nav \"Get in touch\"",
+    "msg": "3 labels for one target /index.html#contact: \"Get in touch\", \"Start a project\", \"Get started\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Start a project\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.card.card--accent > div:nth-of-type(2) > div:nth-of-type(1) > h3.card__title \"Animated Videos\"",
+    "msg": "h3 headings in 3 sizes, 22px (\"Web Design & Dev\") to 28px (x1.27)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "section.hero > div.container.hero__content > div.badge \"Available for projects\"",
+    "msg": "centred text 7px right of the middle of its page (727px against 720px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#contact / footer",
+    "msg": "125px between these sections, -28% against the median 174px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "nav#glassNav",
+    "msg": "the nav changes form as the page scrolls: nav.hero__nav gives way to nav#glassNav",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links > a:nth-of-type(1) \"Services\"",
+    "msg": "\"Services\" opens a section headed \"Two crafts, one studio.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links > a:nth-of-type(2) \"Work\"",
+    "msg": "\"Work\" opens a section headed \"3D Animated Stories\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.container > div.pricing__grid > div.price-card.price-card--featured > a.btn.btn--primary \"Get started\"",
+    "msg": "stands 351px down from the nearest text of its block (\"No subscriptions, no hidden fe\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "nav#glassNav",
+    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "font-load",
+    "where": "section.hero > div.container.hero__content > h1.hero__title \"Space Grotesk\"",
+    "msg": "\"Space Grotesk\" is asked for by --font-display, the h1 and the h2s but never loaded (no font link or @font-face loads it): it shows in its fallback",
+    "fix": "load every family the type asks for: name it in the font link as start.mjs prints it, spelt as Google Fonts spells it, or ask for a family the page loads",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "effect-kind",
+    "where": "(the page)",
+    "msg": "a service page (--type) loads effect libraries: three, three/addons/postprocessing/EffectComposer.js, three/addons/postprocessing/RenderPass.js, three/addons/postprocessing/UnrealBloomPass.js; check each is wanted",
+    "fix": "drop the effect library unless the page needs it for something that is not an effect",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-tile",
+    "where": "section#pricing \"Transparent pricing\"",
+    "msg": "the section is 835px tall (0.93 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 835px of it and only 65px of the next section's ground (\"Ready to stand out?\"), none of its content",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(1) \"Services\"",
+    "msg": "the first Tab stop is \"Services\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card, an icon, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#contact \"Ready to stand out? Tell me what you nee\"",
+    "msg": "the content fills 41.4% of the section's height (255 of 615px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "section.hero > div.container:nth-of-type(2) > nav.hero__nav > a.btn.btn--nav \"Get in touch\"",
+    "msg": "a 124x37px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "nav#glassNav > a.glass-nav__item:nth-of-type(1) \"Home\"",
+    "msg": "a 46x38px tap target (and 3 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "nav#glassNav > a.glass-nav__item.active \"Services\"",
+    "msg": "a 106x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.container > div.services__stack > div.card.card--combo > a.btn.btn--green \"From £200\"",
+    "msg": "a 124x43px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "footer > div.container.footer > div.footer__links > a:nth-of-type(3) \"Email\"",
+    "msg": "a 33x16px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.services__stack > div.row-2 > div.card:nth-of-type(1) > h3.card__title \"Web Design & Dev\"",
+    "msg": "h3 headings in 3 sizes, 18px (\"Video + Website combo\") to 22px (x1.22)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "body-size",
+    "where": "section.hero > div.container.hero__content > p.hero__sub \"3D animated clips, explainer videos and \"",
+    "msg": "3 of 3 paragraphs of running text are set under 16px (15px)",
+    "fix": "set running text at 16px or more",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.services__stack > div.card.card--combo > div > p \"Animated clip + landing page — save 15-2\"",
+    "msg": "its last line holds only \"15-20%\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "nav#glassNav > a.glass-nav__item.active \"Home\"",
+    "msg": "a 89x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "nav#glassNav > a.glass-nav__item:nth-of-type(2) \"Services\"",
+    "msg": "a 46x38px tap target (and 3 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-em-dash",
+    "msg": "5 em dashes in the body (budget 2)",
+    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x2",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"1 / 2 / 3\", \"+£10 / +£5 / +£5 / +50%\"",
+    "exact": false
+   }
+  ],
+  "crashed": [
+   "check.mjs could not run (exit 1: Error: Cannot find module '/root/.claude/skills/synced/02eb3dc6-8080-4f6f-b3a8-4b039c4f2edc_fc9585d8-3e64-483a-957d-c893f59e0c60/design-taste-frontend/assets/la)"
+  ],
+  "seconds": {
+   "consistency": 126,
+   "layout": 0
+  }
+ },
+ "open": [
+  {
+   "check": "assets",
+   "where": "(the page)",
+   "msg": "the stylesheet https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap did not load (ERR_TUNNEL_CONNECTION_FAILED): everything here was measured without it",
+   "fix": "fix the path, or remove the reference",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "assets"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "empty-visual",
+   "where": "canvas#hero-canvas",
+   "msg": "the canvas shows nothing here: 100% of it is one colour (#05050f)",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "canvas#hero-canvas"
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "(the first screen)",
+   "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "(the first screen)"
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "nav#glassNav \"Home Services Work Pricing Contact\"",
+   "msg": "sits on top of the text \"£200\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "nav#glassNav \"Home Services Work Pricing Contact\""
+   ]
+  },
+  {
+   "check": "fold-cut",
+   "where": "div.container.stats > div.stats__grid > div.stat:nth-of-type(3) > div.stat__num \"48h\"",
+   "msg": "a 36px line is sliced by the bottom of the first screen (23px of it below the fold)",
+   "fix": "size the hero so the heading ends above the fold, or starts below it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "fold-cut"
+   ],
+   "wheres": [
+    "div.container.stats > div.stats__grid > div.stat:nth-of-type(3) > div.stat__num \"48h\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "3 button styles on the page: soft, fill #7c3aed, outline #7c3aed x1 (\"Get in touch\"); soft, fill gradient x3 (\"Start a project\"); round, fill gradient, outline #7c3aed x4 (\"Services\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "section#services > div.container > h2.section__title \"Two crafts, one studio.\"",
+   "msg": "\"Two crafts, one studio.\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Ready to stand out?\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "section#services > div.container > h2.section__title \"Two crafts, one studio.\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(4) \"Explainers\"",
+   "msg": "body text over a effect reads at 4.3:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"– £150\", \"45–60 seconds\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(4) \"Explainers\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.container.stats > div.stats__grid > div.stat:nth-of-type(1) > div.stat__label \"VIDEOS MADE\"",
+   "msg": "a caption, label or muted line in #64748b on #050510 reads 4.26:1 (needs 4.5:1); 14 like it, like \"LIVE CHANNELS\", \"AVG DELIVERY\", \"REPLY TIME\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.container.stats > div.stats__grid > div.stat:nth-of-type(1) > div.stat__label \"VIDEOS MADE\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.container > div:nth-of-type(2) > div > div:nth-of-type(2) \"moldovarp.md\"",
+   "msg": "a caption, label or muted line in #64748b on #111111 reads 3.97:1 (needs 4.5:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.container > div:nth-of-type(2) > div > div:nth-of-type(2) \"moldovarp.md\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "footer > div.container.footer > div.footer__copy \"© 2026 SCStudio · England, UK\"",
+   "msg": "a caption, label or muted line in #334155 on #050510 reads 1.96:1 (needs 4.5:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "footer > div.container.footer > div.footer__copy \"© 2026 SCStudio · England, UK\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\"",
+   "msg": "a caption, label or muted line in #475569 on #050510 reads 2.68:1 (needs 4.5:1); 3 like it, like \"YouTube\", \"Email\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\""
+   ]
+  },
+  {
+   "check": "links",
+   "where": "nav#glassNav > a.glass-nav__item.active \"Home\"",
+   "msg": "\"Home\" goes to \"#\", nowhere",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "nav#glassNav > a.glass-nav__item.active \"Home\""
+   ]
+  },
+  {
+   "check": "effect-kind",
+   "where": "canvas#hero-canvas",
+   "msg": "a service page (--type) draws particles: particle code (THREE.Points): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+   "fix": "take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "canvas#hero-canvas"
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#services \"Two crafts, one studio.\"",
+   "msg": "the section is 1134px tall (1.26 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 2029px) shows 234px of it and 666px of the next section, its heading \"3D Animated Stories\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#services \"Two crafts, one studio.\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section.hero \"Animated videos that sell your product\"",
+   "msg": "57% of the section is empty: 32px under its last (div.stats__grid), 54% beside content that covers under half the container, in its 1129px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section.hero \"Animated videos that sell your product\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#contact \"Ready to stand out?\"",
+   "msg": "77% of the section is empty: 48px above its first content, 48px under its last (div.email-display), 54% beside content that covers under half the container, in its 415px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#contact \"Ready to stand out?\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(2) \"Work\"",
+   "msg": "Tab stop 2, a \"Work\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(2) \"Work\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(3) \"Pricing\"",
+   "msg": "Tab stop 3, a \"Pricing\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.container:nth-of-type(2) > nav.hero__nav > div.nav-links:nth-of-type(2) > a:nth-of-type(3) \"Pricing\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "section.hero:nth-of-type(1) > div.container:nth-of-type(2) > nav.hero__nav > a.btn.btn--nav \"Get in touch\"",
+   "msg": "Tab stop 4, a \"Get in touch\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "section.hero:nth-of-type(1) > div.container:nth-of-type(2) > nav.hero__nav > a.btn.btn--nav \"Get in touch\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "section.hero:nth-of-type(1) > div.container.hero__content:nth-of-type(3) > div.hero__buttons:nth-of-type(2) > a.btn.btn--primary:nth-of-type(1) \"Start a project\"",
+   "msg": "Tab stop 5, a \"Start a project\": its focus change is faint: 1.07:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "section.hero:nth-of-type(1) > div.container.hero__content:nth-of-type(3) > div.hero__buttons:nth-of-type(2) > a.btn.btn--primary:nth-of-type(1) \"Start a project\""
+   ]
+  },
+  {
+   "check": "hero-enter",
+   "where": "section.hero",
+   "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+   "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-enter"
+   ],
+   "wheres": [
+    "section.hero"
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "section.hero \"SCStudio Services Work Pricing Get in to\"",
+   "msg": "the hero ends at 1129px on a 900px screen, 229px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "section.hero \"SCStudio Services Work Pricing Get in to\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer \"© 2026 SCStudio · England, UK TikTok You\"",
+   "msg": "the section is 73px tall (0.1 screens), 827px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer \"© 2026 SCStudio · England, UK TikTok You\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#contact \"Ready to stand out? Tell me what you nee\"",
+   "msg": "the section is 615px tall (0.7 screens), 285px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#contact \"Ready to stand out? Tell me what you nee\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#work \"Our Work — Video 3D Animated Stories Rea\"",
+   "msg": "the section is 1157px tall (1.3 screens), 257px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"What I do Two crafts, on\", \"Pricing Transparent pric\", \"Our Work — Web Web Desig\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#work \"Our Work — Video 3D Animated Stories Rea\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#work > div.container > div:nth-of-type(1) > h2.section__title \"3D Animated Stories\"",
+   "msg": "the screen at scroll 1800px (stride 2) shows 437px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#work > div.container > div:nth-of-type(1) > h2.section__title \"3D Animated Stories\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div.container > div.cta > div.cta__inner > h2.section__title \"Ready to stand out?\"",
+   "msg": "the screen at scroll 4500px (stride 5) shows 259px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div.container > div.cta > div.cta__inner > h2.section__title \"Ready to stand out?\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section.hero \"SCStudio Services Work Pricing Get in to\"",
+   "msg": "the screen at scroll 900px (stride 1) shows 229px of section 1 and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4929px, scroll 3600px, scroll 2700px) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section.hero \"SCStudio Services Work Pricing Get in to\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.hero \"SCStudio Services Work Pricing Get in to\"",
+   "msg": "the content of section 1 runs 0px from the left and 270px from the right (read from its outermost blocks: no .wrap): the page's container starts at 120px; 0 and 270px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.hero \"SCStudio Services Work Pricing Get in to\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#services \"What I do Two crafts, one studio. Animat\"",
+   "msg": "a <section> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 16 more like it: \"Our Work — Video 3D Anim\", \"Our Work — Web Web Desig\", \"Pricing Transparent pric\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#services \"What I do Two crafts, one studio. Animat\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.hero > div.hero__grid",
+   "msg": "a box runs 0-1440px, outside the container lines of section 1 at 0-1170px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.hero > div.hero__grid"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#work > div.portfolio__bg",
+   "msg": "a box runs 0-1440px, outside the container lines of section 3 at 120-1320px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#work > div.portfolio__bg"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#pricing > div.container > div:nth-of-type(1) > div.section__eyebrow \"Pricing\"",
+   "msg": "1 text block starts on a left line at x 686, 566px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (and 24 more like it: x 645, x 638, x 616) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#pricing > div.container > div:nth-of-type(1) > div.section__eyebrow \"Pricing\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#work > div.container > div:nth-of-type(1) > div.section__eyebrow \"Our Work — Video\"",
+   "msg": "\"Our Work — Video\" is set centred across 1104px, over half the 1200px container: text that wide is set left (and 9 more like it: \"3D Animated Stories\", \"Real episodes from our c\", \"Our Work — Web\") (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#work > div.container > div:nth-of-type(1) > div.section__eyebrow \"Our Work — Video\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.hero > div.container.hero__content > h1.hero__title > span.gradient \"sell your product\"",
+   "msg": "a box over half the container wide runs 408-1032px, not on the container's lines at 0-1170px (and 7 more like it: section.hero > div.hero__grid, \"moldovarp.md Visit moldo\", section#work > div.portfolio__bg) (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.hero > div.container.hero__content > h1.hero__title > span.gradient \"sell your product\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#services > div.container > div.services__stack > div.row-2 \"Web Design & Dev Landing pages, full web\"",
+   "msg": "a row of 2 items: its first item starts at 168px, the container's left line at 120px; its last item ends at 1272px, the container's right line at 1320px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#services > div.container > div.services__stack > div.row-2 \"Web Design & Dev Landing pages, full web\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#work > div.container > div:nth-of-type(2) \"269 views Dex & Luna — Romcom 3D animate\"",
+   "msg": "a row of 3 items: its first item starts at 168px, the container's left line at 120px; its last item ends at 1272px, the container's right line at 1320px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#work > div.container > div:nth-of-type(2) \"269 views Dex & Luna — Romcom 3D animate\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#pricing > div.container > div.pricing__grid \"Short clip £30 – £60 15–30 seconds Full \"",
+   "msg": "a row of 3 items: its first item starts at 168px, the container's left line at 120px; its last item ends at 1272px, the container's right line at 1320px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#pricing > div.container > div.pricing__grid \"Short clip £30 – £60 15–30 seconds Full \""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "nav#glassNav \"Contact\"",
+   "msg": "sits on top of the text \"© 2026 SCStudio · England, UK\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "nav#glassNav \"Contact\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "nav#glassNav \"Contact\"",
+   "msg": "at the end of the page the fixed bar covers \"© 2026 SCStudio · England, UK\": the page cannot scroll further, so it stays under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "nav#glassNav \"Contact\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\"",
+   "msg": "a 41x16px tap target (and 1 more like it on this screen): 0px from the next one (\"Pricing\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "footer > div.container.footer > div.footer__links > a:nth-of-type(1) \"TikTok\""
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "section.section:nth-of-type(4) > div.container \"OUR WORK — WEB Web Design & Development \"",
+   "msg": "3 rows start at 3 different left offsets (+41, +13, +0px)",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "section.section:nth-of-type(4) > div.container \"OUR WORK — WEB Web Design & Development \""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(3) \"Kids stories\"",
+   "msg": "body text over a effect reads at 4.1:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"– £150\", \"45–60 seconds\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.card.card--accent > div:nth-of-type(2) > div.tags > span.tag:nth-of-type(3) \"Kids stories\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section.section:nth-of-type(4) \"Web Design & Development\"",
+   "msg": "the section is 688px tall (0.82 screens at 390x844), shorter than the screen: its tile (the screen from its top) shows 688px of it and 156px of the next section, its heading \"Transparent pricing\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section.section:nth-of-type(4) \"Web Design & Development\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 28,
+ "at": "2026-12-11T18:01:32.357Z",
+ "session": "88725096-f8be-5e3a-9dfd-8e411472868b",
+ "doneReason": "user wants to pick a reference site first and rebuild from that style"
+}
