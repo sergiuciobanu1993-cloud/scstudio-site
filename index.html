@@ -173,6 +173,83 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 /* Ground line */
 .ground{position:relative}
 .ground::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--border)}
+
+/* ===== ANIMATIONS ===== */
+
+/* Scroll reveal — elements start hidden, reveal on scroll */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Stagger children — each child delays slightly */
+.stagger .reveal:nth-child(1){transition-delay:0s}
+.stagger .reveal:nth-child(2){transition-delay:.1s}
+.stagger .reveal:nth-child(3){transition-delay:.2s}
+.stagger .reveal:nth-child(4){transition-delay:.25s}
+.stagger .reveal:nth-child(5){transition-delay:.3s}
+
+/* Slide from left */
+.reveal--left{opacity:0;transform:translateX(-40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal--left.visible{opacity:1;transform:translateX(0)}
+
+/* Slide from right */
+.reveal--right{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal--right.visible{opacity:1;transform:translateX(0)}
+
+/* Scale up */
+.reveal--scale{opacity:0;transform:scale(0.92);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal--scale.visible{opacity:1;transform:scale(1)}
+
+/* Hero entrance */
+.hero__text{opacity:0;transform:translateY(24px);animation:heroIn .9s cubic-bezier(.16,1,.3,1) .2s forwards}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+
+/* Nav link active indicator */
+.nav__links a{position:relative}
+.nav__links a::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:var(--accent);border-radius:1px;transition:width .3s,left .3s}
+.nav__links a:hover::after,.nav__links a.active::after{width:100%;left:0}
+
+/* Card hover glow */
+.svc::before{content:'';position:absolute;inset:-1px;border-radius:17px;background:linear-gradient(135deg,transparent,rgba(99,102,241,0.08),transparent);opacity:0;transition:opacity .4s;pointer-events:none;z-index:0}
+.svc:hover::before{opacity:1}
+.svc{position:relative;overflow:hidden}
+
+/* Video card shimmer on hover */
+.vcard__thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(99,102,241,0.1) 50%,transparent 60%);transform:translateX(-100%);transition:none}
+.vcard:hover .vcard__thumb::after{transform:translateX(100%);transition:transform .6s ease}
+
+/* Browser mockup lift */
+.browser{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.browser:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(99,102,241,0.08)}
+
+/* Pricing card hover lift */
+.pcard{transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-4px);border-color:var(--border-hover);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.pcard--main:hover{border-color:rgba(99,102,241,0.4);box-shadow:0 12px 32px rgba(99,102,241,0.1)}
+
+/* Process step number glow */
+.proc__num{transition:color .3s}
+.proc:hover .proc__num{color:#818cf8}
+
+/* Contact email pulse */
+.contact__email{transition:border-color .3s,box-shadow .3s}
+.contact__email:hover{border-color:var(--accent-border);box-shadow:0 0 24px rgba(99,102,241,0.1)}
+
+/* Button press effect */
+.btn:active{transform:translateY(1px) scale(0.98)}
+.btn--fill{transition:transform .1s,box-shadow .2s,background .2s}
+.btn--outline{transition:transform .1s,border-color .2s,background .2s}
+.btn--outline:hover{background:rgba(255,255,255,0.02)}
+
+/* Tags subtle hover */
+.svc__tag{transition:border-color .2s,color .2s}
+.svc__tag:hover{border-color:var(--accent-border);color:var(--text)}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal--left,.reveal--right,.reveal--scale{opacity:1;transform:none;transition:none}
+  .hero__text{opacity:1;transform:none;animation:none}
+  .vcard__thumb::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -212,13 +289,13 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 <!-- SERVICES -->
 <section id="services" class="ground">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-label">Services</div>
       <h2 class="sec-title">Animated videos and web development</h2>
       <p class="sec-desc">Every clip rendered on local hardware. Every site deployed and monitored.</p>
     </div>
-    <div class="services-grid">
-      <div class="svc">
+    <div class="services-grid stagger">
+      <div class="svc reveal">
         <div class="svc__icon svc__icon--vid">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
         </div>
@@ -231,7 +308,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
           <span class="svc__tag">TikTok series</span>
         </div>
       </div>
-      <div class="svc">
+      <div class="svc reveal">
         <div class="svc__icon svc__icon--web">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
@@ -244,7 +321,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
           <span class="svc__tag">Discord bots</span>
         </div>
       </div>
-      <div class="svc svc--wide" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div class="svc svc--wide reveal" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
         <div>
           <div class="svc__icon svc__icon--combo">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -261,13 +338,13 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 <!-- WORK — VIDEO -->
 <section id="work">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-label">Work &mdash; Video</div>
       <h2 class="sec-title">3D animated series, published weekly</h2>
       <p class="sec-desc">Real episodes from two active channels. Watch them on TikTok.</p>
     </div>
-    <div class="work-grid">
-      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7717482475072589058" target="_blank" rel="noopener" class="vcard">
+    <div class="work-grid stagger">
+      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7717482475072589058" target="_blank" rel="noopener" class="vcard reveal">
         <div class="vcard__thumb">
           <div class="vcard__play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
           <div class="vcard__views">269 views</div>
@@ -277,7 +354,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
           <div class="vcard__sub">3D animated romance &middot; 30s</div>
         </div>
       </a>
-      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7717419116038016278" target="_blank" rel="noopener" class="vcard">
+      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7717419116038016278" target="_blank" rel="noopener" class="vcard reveal">
         <div class="vcard__thumb" style="background:linear-gradient(135deg,#1a1210,#0f0a08)">
           <div class="vcard__play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
           <div class="vcard__views">366 views</div>
@@ -287,7 +364,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
           <div class="vcard__sub">3D animated cat stories &middot; Holiday</div>
         </div>
       </a>
-      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7716328504094215446" target="_blank" rel="noopener" class="vcard">
+      <a href="https://www.tiktok.com/@toontalesanimatedstories/video/7716328504094215446" target="_blank" rel="noopener" class="vcard reveal">
         <div class="vcard__thumb" style="background:linear-gradient(135deg,#0a1520,#081018)">
           <div class="vcard__play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
           <div class="vcard__views">233 views</div>
@@ -308,12 +385,12 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 <!-- WORK — WEB -->
 <section class="ground">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-label">Work &mdash; Web</div>
       <h2 class="sec-title">Moldova RP &mdash; a gaming community portal</h2>
       <p class="sec-desc">Full-stack Node.js site with admin panel, live log search, Discord bot, role management. Built from scratch and deployed on Railway.</p>
     </div>
-    <div class="browser">
+    <div class="browser reveal--scale">
       <div class="browser__bar">
         <div class="browser__dots">
           <i style="background:#EF4444"></i>
@@ -333,13 +410,13 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 <!-- PRICING -->
 <section id="pricing">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-label">Pricing</div>
       <h2 class="sec-title">Fixed prices, no subscriptions</h2>
       <p class="sec-desc">Pay per project. The price includes every revision.</p>
     </div>
-    <div class="price-grid">
-      <div class="pcard">
+    <div class="price-grid stagger">
+      <div class="pcard reveal">
         <div>
           <div class="pcard__tier">Short clip</div>
           <div class="pcard__price">&pound;30 <span>&ndash; &pound;60</span></div>
@@ -353,7 +430,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
         </div>
         <a href="#contact" class="btn btn--outline" style="width:100%">Order a clip</a>
       </div>
-      <div class="pcard pcard--main">
+      <div class="pcard pcard--main reveal">
         <div>
           <div class="pcard__tier pcard__tier--accent">Full episode</div>
           <div class="pcard__price">&pound;60 <span>&ndash; &pound;120</span></div>
@@ -368,7 +445,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
         </div>
         <a href="#contact" class="btn btn--fill" style="width:100%">Order an episode</a>
       </div>
-      <div class="pcard">
+      <div class="pcard reveal">
         <div>
           <div class="pcard__tier">Website</div>
           <div class="pcard__price">&pound;150 <span>&ndash; &pound;500</span></div>
@@ -389,22 +466,22 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 <!-- PROCESS -->
 <section id="how" class="ground">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-label">Process</div>
       <h2 class="sec-title">Three steps from brief to delivery</h2>
     </div>
-    <div class="process">
-      <div class="proc">
+    <div class="process stagger">
+      <div class="proc reveal">
         <div class="proc__num"></div>
         <div class="proc__title">Send a brief</div>
         <div class="proc__desc">Describe what you need: a clip, a website, or both. Share references, scripts or brand materials you have.</div>
       </div>
-      <div class="proc">
+      <div class="proc reveal">
         <div class="proc__num"></div>
         <div class="proc__title">Review the draft</div>
         <div class="proc__desc">The first version lands in two to three days. Request changes until every frame and every pixel is right.</div>
       </div>
-      <div class="proc">
+      <div class="proc reveal">
         <div class="proc__num"></div>
         <div class="proc__title">Receive the files</div>
         <div class="proc__desc">Video files ready for TikTok, YouTube and Instagram. Website deployed with its own domain and monitoring.</div>
@@ -415,7 +492,7 @@ h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;lin
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
-  <div class="wrap contact__inner">
+  <div class="wrap contact__inner reveal--scale">
     <div class="sec-label">Contact</div>
     <h2 class="sec-title">Start a project</h2>
     <p style="font-size:15px;color:var(--text-dim);max-width:400px">Describe what you need and the deadline. Reply within 24 hours.</p>
@@ -538,6 +615,57 @@ function animate(time){
   composer.render();
 }
 animate(0);
+</script>
+
+<!-- SCROLL REVEAL + NAV SPY -->
+<script>
+// IntersectionObserver for scroll reveal animations
+const revealEls = document.querySelectorAll('.reveal,.reveal--left,.reveal--right,.reveal--scale');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// Nav scroll spy — highlight active section
+const navLinks = document.querySelectorAll('.nav__links a');
+const sections = ['top','services','work','pricing','how','contact'];
+function updateNav() {
+  let current = 'top';
+  for (const id of sections) {
+    const el = document.getElementById(id) || document.querySelector('.hero');
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.4) current = id;
+    }
+  }
+  navLinks.forEach(a => {
+    const href = a.getAttribute('href').replace('#','');
+    a.classList.toggle('active', href === current);
+  });
+}
+window.addEventListener('scroll', updateNav, {passive:true});
+updateNav();
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').replace('#','');
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// Nav background opacity on scroll
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 50 ? 'var(--border)' : 'transparent';
+}, {passive:true});
 </script>
 </body>
 </html>
