@@ -90,12 +90,33 @@ main > section, footer.closing {
 /* NAV */
 header.nav {
   position: fixed; inset: 0 0 auto;
-  height: var(--nav); z-index: 100;
-  background: color-mix(in srgb, var(--p-bg) 92%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 8%, transparent);
+  z-index: 100;
+  transition: padding-top 420ms cubic-bezier(.22,1,.36,1);
 }
-header.nav > .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+header.nav.nav--scrolled { padding-top: 10px; }
+header.nav > .wrap {
+  height: var(--nav);
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0;
+  transition: height 420ms cubic-bezier(.22,1,.36,1),
+              background 420ms cubic-bezier(.22,1,.36,1),
+              border-color 420ms, border-radius 420ms,
+              box-shadow 420ms, padding 420ms cubic-bezier(.22,1,.36,1);
+}
+header.nav.nav--scrolled > .wrap {
+  height: 54px;
+  background: color-mix(in srgb, var(--p-bg) 88%, transparent);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-color: color-mix(in srgb, var(--p-ink) 10%, transparent);
+  border-radius: 100px;
+  box-shadow: 0 4px 32px rgba(0,0,0,.09);
+  padding: 0 28px;
+}
+@media (max-width: 639px) {
+  header.nav.nav--scrolled > .wrap { height: 46px; padding: 0 18px; }
+}
 .nav__logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; color: var(--p-ink); text-decoration: none; letter-spacing: -.01em; }
 .nav__mark { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--p-ink); display: flex; align-items: center; justify-content: center; font-size: 12px; font-family: var(--font-text); font-weight: 500; flex-shrink: 0; }
 .nav__links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
@@ -121,6 +142,21 @@ header.nav > .wrap { height: 100%; display: flex; align-items: center; justify-c
 .sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
 .sec-head h2 { font-size: clamp(28px,3.5vw,48px); }
 .sec-head p  { font-size: clamp(16px,1.2vw,20px); line-height: 1.65; color: var(--p-ink); max-width: 48ch; }
+
+/* SC 3D CANVAS */
+.sc-3d-wrap {
+  width: 100%; height: 100%; min-height: 420px;
+  background: var(--p-inv-bg);
+  border-radius: var(--r-lg);
+  overflow: hidden; position: relative;
+}
+#sc-canvas { display: block; width: 100% !important; height: 100% !important; }
+.sc-3d-label {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-text); font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,.35); letter-spacing: .18em; text-transform: uppercase;
+  white-space: nowrap; pointer-events: none;
+}
 
 /* HERO */
 .hero { height: 100svh; padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: var(--hpadb); display: flex; align-items: center; }
@@ -331,14 +367,9 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
           </div>
         </div>
         <div class="hero-text__visual" aria-hidden="true">
-          <div class="browser-frame">
-            <div class="browser-bar">
-              <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
-              <div class="browser-url">moldovarp.md</div>
-            </div>
-            <div class="browser-screen">
-              <img src="moldovarp-preview.jpg" alt="Screenshot of moldovarp.md: a full-stack FiveM roleplay portal" data-source="client" data-subject="moldovarp FiveM portal web design" loading="eager" width="1280" height="720">
-            </div>
+          <div class="sc-3d-wrap">
+            <canvas id="sc-canvas"></canvas>
+            <span class="sc-3d-label">SCStudio · 3D</span>
           </div>
         </div>
       </div>
@@ -657,5 +688,99 @@ nav.actionbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
+<script>
+/* Floating pill nav */
+(function(){
+  var nav = document.querySelector('header.nav');
+  if(!nav) return;
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  }, {passive:true});
+})();
+</script>
+<script src="assets/three.min.js"></script>
+<script>
+/* SC 3D Sphere */
+window.addEventListener('load', function(){
+  if(typeof THREE === 'undefined') return;
+  var canvas = document.getElementById('sc-canvas');
+  if(!canvas) return;
+  var wrap = canvas.parentElement;
+
+  var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x0d0c0b, 1);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.z = 4.6;
+
+  /* Sphere solid */
+  var geoS = new THREE.IcosahedronGeometry(1.1, 3);
+  var matS = new THREE.MeshPhongMaterial({color: 0x150800, transparent: true, opacity: 0.75});
+  var sphereS = new THREE.Mesh(geoS, matS);
+
+  /* Sphere wireframe */
+  var matW = new THREE.MeshBasicMaterial({color: 0xc8481a, wireframe: true, transparent: true, opacity: 0.55});
+  var sphereW = new THREE.Mesh(geoS, matW);
+
+  scene.add(sphereS, sphereW);
+
+  /* Orbital rings */
+  function ring(opacity, rx, ry, rz){
+    var g = new THREE.TorusGeometry(1.78, 0.011, 2, 90);
+    var m = new THREE.MeshBasicMaterial({color: 0xe05828, transparent: true, opacity: opacity});
+    var r = new THREE.Mesh(g, m);
+    r.rotation.set(rx||0, ry||0, rz||0);
+    scene.add(r); return r;
+  }
+  var r1 = ring(0.55, 0, 0, 0);
+  var r2 = ring(0.42, 1.2, 0.5, 0);
+  var r3 = ring(0.22, 0.6, 1.1, 0.8);
+
+  /* Particles */
+  var pts = [];
+  for(var i=0; i<220; i++){
+    var rad = 2.3 + Math.random()*1.4;
+    var th = Math.random()*Math.PI*2;
+    var ph = Math.acos(2*Math.random()-1);
+    pts.push(rad*Math.sin(ph)*Math.cos(th), rad*Math.sin(ph)*Math.sin(th), rad*Math.cos(ph));
+  }
+  var ptG = new THREE.BufferGeometry();
+  ptG.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  scene.add(new THREE.Points(ptG, new THREE.PointsMaterial({color: 0xe05828, size: 0.022, transparent: true, opacity: 0.65})));
+
+  /* Lights */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  var pl1 = new THREE.PointLight(0xc8481a, 2.2, 12); pl1.position.set(2,2,2); scene.add(pl1);
+  var pl2 = new THREE.PointLight(0xe8622e, 1.1, 12); pl2.position.set(-2,-1,-2); scene.add(pl2);
+
+  /* Resize */
+  function resize(){
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if(!w||!h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  new ResizeObserver(resize).observe(wrap);
+
+  /* Animate */
+  var t = 0;
+  function tick(){
+    t += 0.004;
+    sphereS.rotation.y = t*0.38;
+    sphereW.rotation.y = t*0.38;
+    sphereW.rotation.x = Math.sin(t*0.28)*0.18;
+    r1.rotation.z = t*0.28;
+    r2.rotation.z = -t*0.19;
+    r3.rotation.y = t*0.13;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+});
+</script>
 </body>
 </html>
