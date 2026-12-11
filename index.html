@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCStudio — Animated Videos & Web Design</title>
+<meta name="description" content="3D animated clips, explainer videos and custom websites for creators and businesses. Rendered locally on studio hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<style>
+:root{
+  --bg:#050510;--surface:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.06);
+  --text:#E2E8F0;--text-dim:#94A3B8;--text-muted:#64748B;--white:#F8FAFC;
+  --accent:#7C3AED;--accent-light:#A78BFA;--accent-glow:rgba(124,58,237,0.3);
+  --indigo:#6366F1;--green:#22C55E;--pink:#EC4899;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);overflow-x:hidden}
+a{color:var(--accent-light);text-decoration:none;transition:color .2s}
+a:hover{color:#C4B5FD}
+.container{max-width:1200px;margin:0 auto;padding-inline:24px}
+@media(min-width:768px){.container{padding-inline:48px}}
+
+/* Hero canvas */
+#hero-canvas{position:absolute;inset:0;z-index:0}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.hero__grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);
+  background-size:72px 72px;z-index:1;pointer-events:none}
+.hero__nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.logo{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--white);letter-spacing:-0.5px}
+.logo span{background:linear-gradient(135deg,var(--accent-light),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:none;gap:8px}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-dim);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s;cursor:pointer;border:none}
+.btn:hover{transform:translateY(-1px)}
+.btn--primary{background:linear-gradient(135deg,var(--accent),var(--indigo));color:#fff;box-shadow:0 0 32px var(--accent-glow)}
+.btn--ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn--nav{padding:9px 20px;font-size:14px;border-radius:8px;background:rgba(124,58,237,0.5);color:#fff;border:1px solid rgba(124,58,237,0.4)}
+
+.hero__content{position:relative;z-index:10;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;padding:60px 0}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:999px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);font-size:13px;font-weight:500;color:var(--accent-light)}
+.badge__dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.hero__title{font-family:var(--font-display);font-size:clamp(38px,8vw,80px);font-weight:700;line-height:1.05;color:var(--white);letter-spacing:-2px;max-width:900px}
+.hero__title .gradient{background:linear-gradient(135deg,var(--accent-light) 0%,var(--indigo) 40%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero__sub{font-size:clamp(15px,3.5vw,18px);line-height:1.7;color:var(--text-dim);max-width:520px}
+.hero__buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Stats */
+.stats{position:relative;z-index:10;padding-bottom:48px}
+.stats__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:1px;background:rgba(255,255,255,0.04);border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.stat{padding:24px 16px;text-align:center;background:rgba(5,5,16,0.85);backdrop-filter:blur(12px)}
+.stat__num{font-family:var(--font-display);font-size:clamp(28px,5vw,36px);font-weight:700;color:var(--white)}
+.stat__label{font-size:11px;color:var(--text-muted);margin-top:6px;text-transform:uppercase;letter-spacing:1px}
+
+/* Sections */
+.section{padding:100px 0}
+.section__eyebrow{font-size:13px;font-weight:600;color:var(--indigo);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+.section__title{font-family:var(--font-display);font-size:clamp(32px,6vw,48px);font-weight:700;color:var(--white);letter-spacing:-1px}
+.section__sub{font-size:15px;color:var(--text-dim);margin-top:12px}
+
+/* Services */
+.services__stack{display:flex;flex-direction:column;gap:16px;margin-top:48px}
+.card{padding:clamp(28px,5vw,48px);border-radius:20px;background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden}
+.card--accent{background:linear-gradient(135deg,rgba(124,58,237,0.08),rgba(99,102,241,0.04));border-color:rgba(124,58,237,0.12)}
+.card--accent .card__glow{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,0.12),transparent 70%);pointer-events:none}
+.card__icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.card__icon--video{background:linear-gradient(135deg,var(--accent),var(--indigo))}
+.card__icon--web{background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(99,102,241,0.2));border:1px solid rgba(59,130,246,0.15)}
+.card__title{font-family:var(--font-display);font-size:clamp(20px,4vw,28px);font-weight:700;color:var(--white)}
+.card__text{font-size:15px;line-height:1.7;color:var(--text-dim);margin-top:12px;max-width:520px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{padding:7px 14px;border-radius:999px;background:rgba(124,58,237,0.1);font-size:13px;font-weight:500;color:var(--accent-light);border:1px solid rgba(124,58,237,0.15)}
+.row-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.card--combo{background:linear-gradient(135deg,rgba(34,197,94,0.04),rgba(59,130,246,0.04));border-color:rgba(34,197,94,0.1);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.combo__eyebrow{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.btn--green{padding:12px 24px;border-radius:10px;background:rgba(34,197,94,0.12);color:var(--green);font-size:14px;font-weight:600;border:1px solid rgba(34,197,94,0.2);white-space:nowrap}
+.process__steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:flex-start;gap:12px}
+.step__num{min-width:28px;height:28px;border-radius:8px;background:rgba(124,58,237,0.12);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--accent-light)}
+.step__title{font-size:14px;font-weight:600;color:var(--white)}
+.step__desc{font-size:13px;color:var(--text-muted);margin-top:2px}
+
+/* Portfolio */
+.portfolio{position:relative;overflow:hidden}
+.portfolio__bg{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(124,58,237,0.03) 50%,transparent);pointer-events:none}
+.portfolio__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:48px}
+.port-card{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,4vw,32px);border-radius:20px;background:var(--surface);border:1px solid var(--border);text-decoration:none;transition:border-color .2s}
+.port-card:hover{border-color:rgba(124,58,237,0.3)}
+.port-card__icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.port-card__name{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--white)}
+.port-card__handle{font-size:13px;color:var(--text-muted);margin-top:4px}
+.port-card__desc{font-size:14px;line-height:1.5;color:var(--text-dim)}
+.port-card__link{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--accent-light)}
+
+/* Pricing */
+.pricing__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:48px}
+.price-card{padding:clamp(28px,4vw,40px) clamp(24px,3vw,32px);border-radius:20px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
+.price-card--featured{background:linear-gradient(180deg,rgba(124,58,237,0.08),rgba(99,102,241,0.04));border-color:rgba(124,58,237,0.2);position:relative}
+.price-card--featured::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:0 0 2px 2px}
+.price__label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim)}
+.price__label--accent{color:var(--accent-light)}
+.price__badge{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(124,58,237,0.2);font-size:11px;font-weight:600;color:var(--accent-light);margin-left:8px}
+.price__amount{font-family:var(--font-display);font-size:clamp(36px,6vw,48px);font-weight:700;color:var(--white)}
+.price__range{font-size:15px;color:var(--text-muted)}
+.price__duration{font-size:13px;color:var(--text-muted);margin-top:6px}
+.price__features{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.feature{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text)}
+.feature svg{flex-shrink:0}
+.extras{margin-top:16px;padding:20px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.extra{font-size:13px;color:var(--text-dim)}
+.extra strong{color:var(--text);font-weight:600}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;padding:clamp(48px,8vw,80px) clamp(24px,5vw,64px);border-radius:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+.cta__bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(99,102,241,0.06),rgba(236,72,153,0.04));border:1px solid rgba(124,58,237,0.15);border-radius:24px}
+.cta__orb{position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none}
+.cta__orb--1{top:-80px;right:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(124,58,237,0.15),transparent 60%)}
+.cta__orb--2{bottom:-60px;left:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(236,72,153,0.1),transparent 60%)}
+.cta__inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px}
+.cta__buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.email-display{font-size:14px;color:var(--text-dim);margin-top:4px}
+
+/* Footer */
+.footer{padding:24px 0 32px;border-top:1px solid rgba(255,255,255,0.04);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.footer__copy{font-size:13px;color:#334155}
+.footer__links{display:flex;gap:20px}
+.footer__links a{color:#475569;font-size:13px;font-weight:500}
+
+/* SVG icons inline */
+.check-icon{width:15px;height:15px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero__grid"></div>
+  <div class="container">
+    <nav class="hero__nav">
+      <div class="logo">SC<span>Studio</span></div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <a href="#contact" class="btn btn--nav">Get in touch</a>
+    </nav>
+  </div>
+  <div class="container hero__content">
+    <div class="badge"><span class="badge__dot"></span> Available for projects</div>
+    <h1 class="hero__title">Animated videos that <span class="gradient">sell your product</span></h1>
+    <p class="hero__sub">3D animated clips, explainer videos and custom websites for creators and businesses. Rendered locally on studio hardware — fast turnaround, premium quality.</p>
+    <div class="hero__buttons">
+      <a href="#contact" class="btn btn--primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        Start a project
+      </a>
+      <a href="#work" class="btn btn--ghost">View my work</a>
+    </div>
+  </div>
+  <div class="container stats">
+    <div class="stats__grid">
+      <div class="stat"><div class="stat__num">50+</div><div class="stat__label">Videos made</div></div>
+      <div class="stat"><div class="stat__num">2</div><div class="stat__label">Live channels</div></div>
+      <div class="stat"><div class="stat__num">48h</div><div class="stat__label">Avg delivery</div></div>
+      <div class="stat"><div class="stat__num">24h</div><div class="stat__label">Reply time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="section__eyebrow">What I do</div>
+    <h2 class="section__title">Two crafts, one studio.</h2>
+    <div class="services__stack">
+      <div class="card card--accent">
+        <div class="card__glow"></div>
+        <div style="position:relative;z-index:1">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <div class="card__icon card__icon--video">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <h3 class="card__title">Animated Videos</h3>
+          </div>
+          <p class="card__text">Full 3D animated clips with custom characters, professional voice, subtitles and music. Product ads, creator intros, kids stories, explainers and viral shorts.</p>
+          <div class="tags">
+            <span class="tag">Product ads</span>
+            <span class="tag">Creator intros</span>
+            <span class="tag">Kids stories</span>
+            <span class="tag">Explainers</span>
+            <span class="tag">Viral clips</span>
+          </div>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="card">
+          <div class="card__icon card__icon--web">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="card__title" style="font-size:22px">Web Design & Dev</h3>
+          <p class="card__text">Landing pages, full websites, portals with admin panels, database integration, API connections and Discord bots. Full-stack Node.js.</p>
+        </div>
+        <div class="card">
+          <div class="section__eyebrow" style="margin-bottom:16px">How it works</div>
+          <div class="process__steps">
+            <div class="step"><div class="step__num">1</div><div><div class="step__title">Brief</div><div class="step__desc">Tell me what you need</div></div></div>
+            <div class="step"><div class="step__num">2</div><div><div class="step__title">Create</div><div class="step__desc">Script, animation, voice, edit</div></div></div>
+            <div class="step"><div class="step__num">3</div><div><div class="step__title">Deliver</div><div class="step__desc">Ready-to-post video file</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card card--combo">
+        <div>
+          <div class="combo__eyebrow">Bundle & save</div>
+          <h3 class="card__title" style="font-size:clamp(18px,4vw,24px)">Video + Website combo</h3>
+          <p style="font-size:14px;color:var(--text-dim);margin-top:4px">Animated clip + landing page — save 15-20%</p>
+        </div>
+        <a href="#contact" class="btn btn--green">From &pound;200</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work" class="section portfolio">
+  <div class="portfolio__bg"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div style="text-align:center">
+      <div class="section__eyebrow">Portfolio</div>
+      <h2 class="section__title">Proof, not promises</h2>
+      <p class="section__sub">Live channels producing animated content every week</p>
+    </div>
+    <div class="portfolio__grid">
+      <a href="https://www.tiktok.com/@toontalesanimatedstories" target="_blank" rel="noopener" class="port-card">
+        <div class="port-card__icon" style="background:#000;border:1px solid rgba(255,255,255,0.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.14a8.16 8.16 0 004.76 1.52v-3.4a4.85 4.85 0 01-1-.57z"/></svg>
+        </div>
+        <div>
+          <div class="port-card__name">Toon Tales</div>
+          <div class="port-card__handle">@toontalesanimatedstories</div>
+        </div>
+        <p class="port-card__desc">3D animated series: Agent Zero, Dex & Luna, Max & Mia. New episodes every 2 days.</p>
+        <div class="port-card__link">Watch on TikTok <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+      </a>
+      <a href="https://www.youtube.com/@RainbowStepsKids" target="_blank" rel="noopener" class="port-card">
+        <div class="port-card__icon" style="background:#FF0000">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 00.5 6.19 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+        </div>
+        <div>
+          <div class="port-card__name">Rainbow Steps Kids</div>
+          <div class="port-card__handle">YouTube Channel</div>
+        </div>
+        <p class="port-card__desc">3D kids' learning videos starring Sunny. Animal stories and educational episodes.</p>
+        <div class="port-card__link">Watch on YouTube <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+      </a>
+      <div class="port-card" style="cursor:default">
+        <div class="port-card__icon" style="background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(99,102,241,0.2));border:1px solid rgba(99,102,241,0.15)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div>
+          <div class="port-card__name">moldovarp.md</div>
+          <div class="port-card__handle">Web portal — built from scratch</div>
+        </div>
+        <p class="port-card__desc">Full-stack Node.js portal: admin panel, API integrations, Discord bot, Railway deploy.</p>
+        <div class="port-card__link" style="color:#818CF8">Web development</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section__eyebrow">Pricing</div>
+      <h2 class="section__title">Transparent pricing</h2>
+      <p class="section__sub">No subscriptions, no hidden fees. Pay per project.</p>
+    </div>
+    <div class="pricing__grid">
+      <div class="price-card">
+        <div>
+          <div class="price__label">Short clip</div>
+          <div style="margin-top:12px"><span class="price__amount">&pound;30</span> <span class="price__range">– &pound;60</span></div>
+          <div class="price__duration">15–30 seconds</div>
+        </div>
+        <div class="price__features">
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Full 3D animation</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Voice + subtitles</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2 revisions</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2–3 day delivery</div>
+        </div>
+        <a href="#contact" class="btn btn--ghost" style="justify-content:center;width:100%">Get started</a>
+      </div>
+      <div class="price-card price-card--featured">
+        <div>
+          <div><span class="price__label price__label--accent">Story episode</span><span class="price__badge">Popular</span></div>
+          <div style="margin-top:12px"><span class="price__amount">&pound;70</span> <span class="price__range">– &pound;150</span></div>
+          <div class="price__duration">45–60 seconds</div>
+        </div>
+        <div class="price__features" style="border-color:rgba(124,58,237,0.15)">
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Custom characters</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Professional voice</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Script + storyboard</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4–5 day delivery</div>
+        </div>
+        <a href="#contact" class="btn btn--primary" style="justify-content:center;width:100%">Get started</a>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price__label">Series pack</div>
+          <div style="margin-top:12px"><span class="price__amount">&pound;200</span> <span class="price__range">– &pound;400</span></div>
+          <div class="price__duration">4 episodes</div>
+        </div>
+        <div class="price__features">
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4 full episodes</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Consistent look</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Volume discount</div>
+          <div class="feature"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2 week delivery</div>
+        </div>
+        <a href="#contact" class="btn btn--ghost" style="justify-content:center;width:100%">Get started</a>
+      </div>
+    </div>
+    <div class="extras">
+      <div class="extra"><strong>Custom voice</strong> +&pound;10</div>
+      <div class="extra"><strong>Animated subs</strong> +&pound;5</div>
+      <div class="extra"><strong>Branding</strong> +&pound;5</div>
+      <div class="extra"><strong>Rush 24–48h</strong> +50%</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="cta__bg"></div>
+      <div class="cta__orb cta__orb--1"></div>
+      <div class="cta__orb cta__orb--2"></div>
+      <div class="cta__inner">
+        <h2 class="section__title" style="text-align:center">Ready to stand out?</h2>
+        <p style="font-size:clamp(14px,3vw,17px);color:var(--text-dim);max-width:440px;line-height:1.6;text-align:center">Tell me what you need and I will get back within 24 hours with a quote and timeline.</p>
+        <div class="cta__buttons">
+          <a href="mailto:sergiuciobanu1993@gmail.com" class="btn btn--primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email me
+          </a>
+          <a href="https://www.tiktok.com/@toontalesanimatedstories" target="_blank" rel="noopener" class="btn btn--ghost">DM on TikTok</a>
+        </div>
+        <div class="email-display">sergiuciobanu1993@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer">
+    <div class="footer__copy">&copy; 2026 SCStudio &middot; England, UK</div>
+    <div class="footer__links">
+      <a href="https://www.tiktok.com/@toontalesanimatedstories" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@RainbowStepsKids" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:sergiuciobanu1993@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<!-- THREE.JS SCENE -->
+<script>
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(0, 1, 6);
+
+  // Lights
+  const ambient = new THREE.AmbientLight(0x6366f1, 0.3);
+  scene.add(ambient);
+  const point1 = new THREE.PointLight(0x7c3aed, 2, 20);
+  point1.position.set(3, 3, 3);
+  scene.add(point1);
+  const point2 = new THREE.PointLight(0x3b82f6, 1.5, 20);
+  point2.position.set(-3, -1, 2);
+  scene.add(point2);
+  const point3 = new THREE.PointLight(0xec4899, 1, 15);
+  point3.position.set(0, -3, 4);
+  scene.add(point3);
+
+  // Materials
+  const bodyMat = new THREE.MeshStandardMaterial({color:0x1a1a2e, metalness:0.8, roughness:0.2});
+  const glowMat = new THREE.MeshStandardMaterial({color:0x7c3aed, emissive:0x7c3aed, emissiveIntensity:0.5, metalness:0.9, roughness:0.1});
+  const eyeMat = new THREE.MeshStandardMaterial({color:0x22c55e, emissive:0x22c55e, emissiveIntensity:1});
+
+  // Spider robot group
+  const spider = new THREE.Group();
+
+  // Body (central sphere)
+  const bodyGeo = new THREE.SphereGeometry(0.6, 32, 32);
+  const body = new THREE.Mesh(bodyGeo, bodyMat);
+  spider.add(body);
+
+  // Head
+  const headGeo = new THREE.SphereGeometry(0.35, 32, 32);
+  const head = new THREE.Mesh(headGeo, bodyMat);
+  head.position.set(0, 0.3, 0.5);
+  spider.add(head);
+
+  // Eyes
+  const eyeGeo = new THREE.SphereGeometry(0.08, 16, 16);
+  const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+  eyeL.position.set(-0.15, 0.4, 0.78);
+  spider.add(eyeL);
+  const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+  eyeR.position.set(0.15, 0.4, 0.78);
+  spider.add(eyeR);
+
+  // Abdomen
+  const abdGeo = new THREE.SphereGeometry(0.5, 32, 32);
+  abdGeo.scale(1, 0.8, 1.3);
+  const abd = new THREE.Mesh(abdGeo, bodyMat);
+  abd.position.set(0, -0.1, -0.8);
+  spider.add(abd);
+
+  // Glow rings on body
+  const ringGeo = new THREE.TorusGeometry(0.65, 0.03, 8, 32);
+  const ring1 = new THREE.Mesh(ringGeo, glowMat);
+  ring1.rotation.x = Math.PI / 2;
+  spider.add(ring1);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.02, 8, 32), glowMat);
+  ring2.rotation.x = Math.PI / 3;
+  ring2.position.z = -0.6;
+  spider.add(ring2);
+
+  // Legs
+  const legMat = new THREE.MeshStandardMaterial({color:0x2a2a4a, metalness:0.7, roughness:0.3});
+  const jointMat = glowMat;
+  function makeLeg(angle, side) {
+    const leg = new THREE.Group();
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.03, 1, 8), legMat);
+    upper.position.y = 0.5;
+    upper.rotation.z = side * 0.4;
+    leg.add(upper);
+    const joint = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), jointMat);
+    joint.position.set(side * 0.4, 0.95, 0);
+    leg.add(joint);
+    const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.02, 1.2, 8), legMat);
+    lower.position.set(side * 0.7, 0.4, 0);
+    lower.rotation.z = side * 1;
+    leg.add(lower);
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), glowMat);
+    foot.position.set(side * 1.2, -0.2, 0);
+    leg.add(foot);
+    leg.rotation.y = angle;
+    leg.position.y = -0.1;
+    return leg;
+  }
+  const legAngles = [-0.5, -0.15, 0.15, 0.5];
+  legAngles.forEach(a => { spider.add(makeLeg(a, 1)); spider.add(makeLeg(a, -1)); });
+
+  spider.position.y = 0.3;
+  scene.add(spider);
+
+  // Particles
+  const pCount = 200;
+  const pGeo = new THREE.BufferGeometry();
+  const pPos = new Float32Array(pCount * 3);
+  for(let i = 0; i < pCount; i++){
+    pPos[i*3] = (Math.random()-0.5)*20;
+    pPos[i*3+1] = (Math.random()-0.5)*20;
+    pPos[i*3+2] = (Math.random()-0.5)*10 - 2;
+  }
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const pMat = new THREE.PointsMaterial({color:0x6366f1, size:0.03, transparent:true, opacity:0.6});
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // Mouse tracking
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  // Resize
+  function resize(){
+    const hero = document.querySelector('.hero');
+    const w = hero.offsetWidth, h = hero.offsetHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Animate
+  function animate(time){
+    requestAnimationFrame(animate);
+    const t = time * 0.001;
+    spider.rotation.y = Math.sin(t * 0.5) * 0.3 + mouseX * 0.3;
+    spider.rotation.x = Math.sin(t * 0.3) * 0.1 + mouseY * 0.15;
+    spider.position.y = 0.3 + Math.sin(t * 0.7) * 0.15;
+    spider.children.forEach((c, i) => {
+      if(i > 6) c.rotation.x = Math.sin(t * 2 + i) * 0.15;
+    });
+    ring1.rotation.z = t * 0.5;
+    ring2.rotation.z = -t * 0.3;
+    particles.rotation.y = t * 0.02;
+    particles.rotation.x = t * 0.01;
+    point1.position.x = Math.sin(t * 0.5) * 4;
+    point1.position.z = Math.cos(t * 0.5) * 4;
+    renderer.render(scene, camera);
+  }
+  animate(0);
+})();
+</script>
+</body>
+</html>
