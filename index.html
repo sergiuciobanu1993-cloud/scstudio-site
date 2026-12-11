@@ -914,8 +914,8 @@ window.addEventListener('load', function(){
     camera.aspect = w/h;
     camera.updateProjectionMatrix();
     var mobile = w < 640;
-    rig.position.set(mobile ? 0 : 1.2, mobile ? 0.9 : 0, 0);
-    rig.scale.setScalar(mobile ? 0.5 : 1);
+    rig.position.set(0, 0, 0);
+    rig.scale.setScalar(1);
   }
   resize();
   window.addEventListener('resize', resize);
